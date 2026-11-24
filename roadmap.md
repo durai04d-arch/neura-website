@@ -2,9 +2,11 @@
 
 - [x] Establish NEURA design tokens, logo/favicon, public website shell and page content.
 - [x] Build the public homepage, public information pages and initial five-course catalogue preview.
-- [ ] Choose whether to use local demo data or Lovable Cloud; hold account, private-record and persistence work until answered.
-- [ ] Choose one tutor conversation or multiple conversations; hold tutor history design until answered.
-- [ ] Build student accounts, course/lesson progress, practice, assessments, results and certificates.
+- [x] Use Lovable Cloud only within its included free allowance; pause Cloud-dependent features if it runs out.
+- [x] Keep stored learner data limited to learner details, registered courses and current course progress; stream lesson videos from YouTube links.
+- [x] Use one ongoing conversation for each learner in the future AI Tutor; choose its storage before implementation.
+- [ ] Build student accounts, registered courses, current course progress and YouTube lesson viewing.
+- [ ] Build the AI Tutor after its conversation storage choice is confirmed.
 - [ ] Build AI tutoring, private conversation history, verified-answer reuse and quota safeguards.
 - [ ] Build administrator tools and secure role-based management.
 - [ ] Add remaining learning and administration routes, then verify the complete set and key flows.
