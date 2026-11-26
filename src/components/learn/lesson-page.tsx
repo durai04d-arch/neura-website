@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
+import { LessonChat } from "@/components/learn/lesson-chat";
 import { Button } from "@/components/ui/button";
 import type { Course, Lesson } from "@/lib/courses";
 import { completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
@@ -70,10 +71,12 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
                     <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(lessonNumber + 1) }}>Next lesson <ArrowRight aria-hidden="true" /></Link>
                   </Button>
                 ) : (
-                  <Button asChild><Link to="/dashboard">Course complete — back to my learning <ArrowRight aria-hidden="true" /></Link></Button>
+                  <Button asChild><Link to="/learn/$courseId/project" params={{ courseId: course.id }}>All lessons done — start the final project <ArrowRight aria-hidden="true" /></Link></Button>
                 )
               }
             />
+
+            <LessonChat key={`chat-${course.id}-${lessonNumber}`} course={course} lessonNumber={lessonNumber} />
           </div>
 
           <aside className="learn-sidebar" aria-label="Course lessons">
@@ -101,6 +104,11 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
                 );
               })}
             </ol>
+            {completed === total ? (
+              <Link to="/learn/$courseId/project" params={{ courseId: course.id }} className="learn-sidebar__project">Final project <ArrowRight aria-hidden="true" /></Link>
+            ) : (
+              <p className="learn-sidebar__project is-locked"><Lock aria-hidden="true" /> Final project · after all lessons</p>
+            )}
           </aside>
         </div>
       </div>

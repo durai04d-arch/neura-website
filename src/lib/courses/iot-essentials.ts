@@ -81,4 +81,17 @@ export const iotEssentials: Course = {
       ],
     },
   ],
+  capstone: {
+    title: "Simulate a smart room monitor",
+    brief: "Write a Python program that simulates a temperature and humidity sensor in a room and controls a fan automatically.",
+    language: "python",
+    requirements: [
+      "Simulates at least 20 temperature and humidity readings over time.",
+      "Turns a fan on above one temperature and off below a lower one, so it does not flicker.",
+      "Records an alert whenever a reading goes outside a safe range.",
+      "Prints the minimum, maximum and average of each measurement.",
+      "Is organised into functions for reading, deciding and reporting.",
+    ],
+    starterCode: "# Smart room monitor — final project\nimport random\n\ndef read_sensor(step):\n    \"\"\"Return a simulated (temperature, humidity) reading.\"\"\"\n    return 24 + random.uniform(-1, 1), 50 + random.uniform(-5, 5)\n\ndef decide_fan(temperature, fan_on):\n    \"\"\"Return True when the fan should be running.\"\"\"\n    return fan_on\n\nfan_on = False\nfor step in range(5):\n    temperature, humidity = read_sensor(step)\n    fan_on = decide_fan(temperature, fan_on)\n    print(step, round(temperature, 1), round(humidity, 1), fan_on)\n",
+  },
 };

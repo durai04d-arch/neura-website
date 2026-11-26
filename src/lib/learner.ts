@@ -49,3 +49,89 @@ export async function saveProgress(enrollmentId: string, progress: { current_les
     .eq("id", enrollmentId);
   if (error) throw new Error("We couldn't save your progress. Please try again.");
 }
+
+export type LessonMessage = { id: string; user_id: string; author_name: string; body: string; parent_id: string | null; created_at: string };
+
+/** Public discussion for one lesson, plus the ids this learner has already reported. */
+export const lessonMessagesQueryOptions = (courseId: string, lesson: number) =>
+  queryOptions({
+    queryKey: ["lesson-messages", courseId, lesson],
+    queryFn: async (): Promise<{ messages: LessonMessage[]; reported: string[] }> => {
+      const { data: auth } = await supabase.auth.getSession();
+      const userId = auth.session?.user.id ?? "";
+      const [messages, reports] = await Promise.all([
+        supabase
+          .from("lesson_messages")
+          .select("id, user_id, author_name, body, parent_id, created_at")
+          .eq("course_id", courseId)
+          .eq("lesson", lesson)
+          .order("created_at")
+          .limit(300),
+        supabase.from("message_reports").select("message_id").eq("reporter_id", userId),
+      ]);
+      if (messages.error || reports.error) throw new Error("We couldn't load the discussion. Please try again.");
+      return { messages: messages.data, reported: reports.data.map((row) => row.message_id) };
+    },
+    refetchInterval: 30_000,
+  });
+
+export async function deleteLessonMessage(id: string): Promise<void> {
+  const { error } = await supabase.from("lesson_messages").delete().eq("id", id);
+  if (error) throw new Error("We couldn't delete that message. Please try again.");
+}
+
+export async function reportLessonMessage(id: string): Promise<void> {
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) throw new Error("Please sign in to report a message.");
+  const { error } = await supabase.from("message_reports").insert({ message_id: id, reporter_id: data.user.id });
+  // 23505 = already reported by this learner.
+  if (error && error.code !== "23505") throw new Error("We couldn't send your report. Please try again.");
+}
+
+export type Certificate = { id: string; course_id: string; issued_at: string };
+
+export const certificatesQueryOptions = queryOptions({
+  queryKey: ["certificates"],
+  queryFn: async (): Promise<Certificate[]> => {
+    const { data, error } = await supabase.from("certificates").select("id, course_id, issued_at");
+    if (error) throw new Error("We couldn't load your certificates. Please try again.");
+    return data;
+  },
+});
+
+/** True when the signed-in account is an admin; the database decides, never the browser. */
+export const isAdminQueryOptions = queryOptions({
+  queryKey: ["is-admin"],
+  queryFn: async (): Promise<boolean> => {
+    const { data: auth } = await supabase.auth.getSession();
+    if (!auth.session) return false;
+    const { data } = await supabase.rpc("has_role", { _user_id: auth.session.user.id, _role: "admin" });
+    return data === true;
+  },
+});
+
+export type ReportedMessage = LessonMessage & { course_id: string; lesson: number; reports: number };
+
+/** Admin only: every message that has at least one report. Row rules return nothing to other accounts. */
+export const reportedMessagesQueryOptions = queryOptions({
+  queryKey: ["reported-messages"],
+  queryFn: async (): Promise<ReportedMessage[]> => {
+    const { data: reports, error } = await supabase.from("message_reports").select("message_id");
+    if (error) throw new Error("We couldn't load the reports. Please try again.");
+    const counts = new Map<string, number>();
+    for (const report of reports) counts.set(report.message_id, (counts.get(report.message_id) ?? 0) + 1);
+    if (counts.size === 0) return [];
+    const { data: messages, error: messageError } = await supabase
+      .from("lesson_messages")
+      .select("id, user_id, author_name, body, parent_id, created_at, course_id, lesson")
+      .in("id", [...counts.keys()]);
+    if (messageError) throw new Error("We couldn't load the reports. Please try again.");
+    return messages.map((message) => ({ ...message, reports: counts.get(message.id) ?? 0 })).sort((a, b) => b.reports - a.reports);
+  },
+});
+
+/** Admin only: keep the message and clear its reports. */
+export async function dismissReports(messageId: string): Promise<void> {
+  const { error } = await supabase.from("message_reports").delete().eq("message_id", messageId);
+  if (error) throw new Error("We couldn't clear those reports. Please try again.");
+}

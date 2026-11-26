@@ -23,9 +23,15 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHelpRouteImport } from './routes/_authenticated/help'
+import { Route as AuthenticatedPlaygroundRouteImport } from './routes/_authenticated/playground'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin/reports'
+import { Route as AuthenticatedCertificateCourseIdRouteImport } from './routes/_authenticated/certificate.$courseId'
 import { Route as AuthenticatedLearnCourseIdLessonRouteImport } from './routes/_authenticated/learn.$courseId.$lesson'
+import { Route as AuthenticatedLearnCourseIdProjectRouteImport } from './routes/_authenticated/learn.$courseId.project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +102,21 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHelpRoute = AuthenticatedHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPlaygroundRoute = AuthenticatedPlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
   id: '/courses/',
   path: '/courses/',
@@ -106,10 +127,28 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
   path: '/courses/$courseId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminReportsRoute =
+  AuthenticatedAdminReportsRouteImport.update({
+    id: '/admin/reports',
+    path: '/admin/reports',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCertificateCourseIdRoute =
+  AuthenticatedCertificateCourseIdRouteImport.update({
+    id: '/certificate/$courseId',
+    path: '/certificate/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedLearnCourseIdLessonRoute =
   AuthenticatedLearnCourseIdLessonRouteImport.update({
     id: '/learn/$courseId/$lesson',
     path: '/learn/$courseId/$lesson',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearnCourseIdProjectRoute =
+  AuthenticatedLearnCourseIdProjectRouteImport.update({
+    id: '/learn/$courseId/project',
+    path: '/learn/$courseId/project',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -127,9 +166,15 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/help': typeof AuthenticatedHelpRoute
+  '/playground': typeof AuthenticatedPlaygroundRoute
+  '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses/': typeof CoursesIndexRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
   '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
+  '/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -145,9 +190,15 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/help': typeof AuthenticatedHelpRoute
+  '/playground': typeof AuthenticatedPlaygroundRoute
+  '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses': typeof CoursesIndexRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
   '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
+  '/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -165,9 +216,15 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/help': typeof AuthenticatedHelpRoute
+  '/_authenticated/playground': typeof AuthenticatedPlaygroundRoute
+  '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses/': typeof CoursesIndexRoute
+  '/_authenticated/admin/reports': typeof AuthenticatedAdminReportsRoute
+  '/_authenticated/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
   '/_authenticated/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
+  '/_authenticated/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -185,9 +242,15 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/dashboard'
+    | '/help'
+    | '/playground'
+    | '/api/chat'
     | '/courses/$courseId'
     | '/courses/'
+    | '/admin/reports'
+    | '/certificate/$courseId'
     | '/learn/$courseId/$lesson'
+    | '/learn/$courseId/project'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -203,9 +266,15 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/dashboard'
+    | '/help'
+    | '/playground'
+    | '/api/chat'
     | '/courses/$courseId'
     | '/courses'
+    | '/admin/reports'
+    | '/certificate/$courseId'
     | '/learn/$courseId/$lesson'
+    | '/learn/$courseId/project'
   id:
     | '__root__'
     | '/'
@@ -222,9 +291,15 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/_authenticated/dashboard'
+    | '/_authenticated/help'
+    | '/_authenticated/playground'
+    | '/api/chat'
     | '/courses/$courseId'
     | '/courses/'
+    | '/_authenticated/admin/reports'
+    | '/_authenticated/certificate/$courseId'
     | '/_authenticated/learn/$courseId/$lesson'
+    | '/_authenticated/learn/$courseId/project'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -241,6 +316,7 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ResourcesRoute: typeof ResourcesRoute
   SolutionsRoute: typeof SolutionsRoute
+  ApiChatRoute: typeof ApiChatRoute
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
@@ -345,6 +421,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/help': {
+      id: '/_authenticated/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof AuthenticatedHelpRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/playground': {
+      id: '/_authenticated/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof AuthenticatedPlaygroundRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses/': {
       id: '/courses/'
       path: '/courses'
@@ -359,6 +456,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesCourseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/reports': {
+      id: '/_authenticated/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AuthenticatedAdminReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/certificate/$courseId': {
+      id: '/_authenticated/certificate/$courseId'
+      path: '/certificate/$courseId'
+      fullPath: '/certificate/$courseId'
+      preLoaderRoute: typeof AuthenticatedCertificateCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/learn/$courseId/$lesson': {
       id: '/_authenticated/learn/$courseId/$lesson'
       path: '/learn/$courseId/$lesson'
@@ -366,17 +477,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLearnCourseIdLessonRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/learn/$courseId/project': {
+      id: '/_authenticated/learn/$courseId/project'
+      path: '/learn/$courseId/project'
+      fullPath: '/learn/$courseId/project'
+      preLoaderRoute: typeof AuthenticatedLearnCourseIdProjectRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHelpRoute: typeof AuthenticatedHelpRoute
+  AuthenticatedPlaygroundRoute: typeof AuthenticatedPlaygroundRoute
+  AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
+  AuthenticatedCertificateCourseIdRoute: typeof AuthenticatedCertificateCourseIdRoute
   AuthenticatedLearnCourseIdLessonRoute: typeof AuthenticatedLearnCourseIdLessonRoute
+  AuthenticatedLearnCourseIdProjectRoute: typeof AuthenticatedLearnCourseIdProjectRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHelpRoute: AuthenticatedHelpRoute,
+  AuthenticatedPlaygroundRoute: AuthenticatedPlaygroundRoute,
+  AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,
+  AuthenticatedCertificateCourseIdRoute: AuthenticatedCertificateCourseIdRoute,
   AuthenticatedLearnCourseIdLessonRoute: AuthenticatedLearnCourseIdLessonRoute,
+  AuthenticatedLearnCourseIdProjectRoute:
+    AuthenticatedLearnCourseIdProjectRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -396,6 +525,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ResourcesRoute: ResourcesRoute,
   SolutionsRoute: SolutionsRoute,
+  ApiChatRoute: ApiChatRoute,
   CoursesCourseIdRoute: CoursesCourseIdRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }

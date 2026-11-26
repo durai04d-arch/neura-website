@@ -81,4 +81,17 @@ export const pythonDataScience: Course = {
       ],
     },
   ],
+  capstone: {
+    title: "Analyse a class results dataset",
+    brief: "Write a Python program that cleans a small student results dataset and reports what it shows.",
+    language: "python",
+    requirements: [
+      "Defines a dataset of at least 8 students with marks in at least 3 subjects.",
+      "Handles at least one missing mark without crashing and explains how it was treated.",
+      "Calculates the mean, median and highest mark for each subject.",
+      "Finds the top student by average mark.",
+      "Prints a clear, labelled report of the findings.",
+    ],
+    starterCode: "# Class results analysis — final project\nstudents = [\n    {\"name\": \"Asha\", \"maths\": 82, \"science\": 91, \"english\": None},\n    {\"name\": \"Ravi\", \"maths\": 67, \"science\": 74, \"english\": 80},\n]\n\ndef subject_stats(rows, subject):\n    \"\"\"Return mean, median and highest mark for one subject.\"\"\"\n    return {}\n\nprint(subject_stats(students, \"maths\"))\n",
+  },
 };

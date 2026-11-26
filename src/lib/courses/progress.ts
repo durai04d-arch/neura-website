@@ -28,3 +28,18 @@ export function progressAfterLesson(lessonNumber: number, totalLessons: number, 
     progress_percent: Math.round((completed / totalLessons) * 100),
   };
 }
+
+/** The final project opens only after every lesson is complete. */
+export function isCapstoneUnlocked(completed: number, totalLessons: number): boolean {
+  return totalLessons > 0 && completed >= totalLessons;
+}
+
+/** A certificate needs both: every lesson complete and the final project passed. */
+export function canEarnCertificate(completed: number, totalLessons: number, capstonePassed: boolean): boolean {
+  return isCapstoneUnlocked(completed, totalLessons) && capstonePassed;
+}
+
+/** The final project passes only when every requirement is met. */
+export function isCapstonePassed(requirementsMet: readonly boolean[], requirementCount: number): boolean {
+  return requirementCount > 0 && requirementsMet.length === requirementCount && requirementsMet.every(Boolean);
+}

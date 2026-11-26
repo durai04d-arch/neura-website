@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { DashboardPage, LearnError } from "@/components/learn/dashboard-page";
-import { enrollmentsQueryOptions } from "@/lib/learner";
+import { certificatesQueryOptions, enrollmentsQueryOptions } from "@/lib/learner";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(enrollmentsQueryOptions),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(enrollmentsQueryOptions), context.queryClient.ensureQueryData(certificatesQueryOptions)]),
   head: () => ({
     meta: [
       { title: "My Learning — NEURA Student Portal" },

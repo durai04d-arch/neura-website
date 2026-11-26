@@ -11,7 +11,7 @@ import { pythonDataScience } from "./python-data-science";
 import type { Course } from "./types";
 import { webDevelopment } from "./web-development";
 
-export type { Course, Lesson, QuizQuestion } from "./types";
+export type { Capstone, CodeLanguage, Course, Lesson, QuizQuestion } from "./types";
 
 export const courses: readonly Course[] = [aiFundamentals, iotEssentials, cloudAws, webDevelopment, pythonDataScience];
 

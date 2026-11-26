@@ -81,4 +81,17 @@ export const aiFundamentals: Course = {
       ],
     },
   ],
+  capstone: {
+    title: "Build a spam message classifier in Python",
+    brief: "Build a small AI that learns from example messages and decides whether a new message is spam. It must learn from data, not from a hand-written list of banned words.",
+    language: "python",
+    requirements: [
+      "Defines a labelled training set of at least 10 messages (spam and not spam) in the code.",
+      "Has a training function that learns word statistics from the training set, with no hard-coded keyword list.",
+      "Has a predict function that returns \"spam\" or \"ham\" for any new message.",
+      "Tests the model on at least 4 messages that were not used for training and prints the accuracy.",
+      "Runs without errors using only the Python standard library or numpy.",
+    ],
+    starterCode: "# Spam classifier — final project\n# 1. Add your labelled training messages.\ntraining = [\n    (\"win a free prize now\", \"spam\"),\n    (\"are we still meeting at five\", \"ham\"),\n]\n\ndef train(examples):\n    \"\"\"Learn word statistics from the examples and return your model.\"\"\"\n    model = {}\n    return model\n\ndef predict(model, message):\n    \"\"\"Return \"spam\" or \"ham\".\"\"\"\n    return \"ham\"\n\nmodel = train(training)\nprint(predict(model, \"free prize waiting for you\"))\n",
+  },
 };

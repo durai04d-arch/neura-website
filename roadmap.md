@@ -6,12 +6,15 @@
 - [x] Keep stored learner data limited to learner details, registered courses and current course progress; stream lesson videos from YouTube links.
 - [x] Use one ongoing conversation for each learner in the future AI Tutor; choose its storage before implementation.
 - [x] Build student accounts, registered courses, current course progress and YouTube lesson viewing (5 courses, 42 lessons, quiz per lesson).
-- [ ] Add coding practice tasks and simulations to lessons from content files.
+- [ ] Add simulations to lessons from content files.
 - [x] Keep the chosen public YouTube videos for lessons (owner confirmed).
-- [ ] Build the AI Tutor after its conversation storage choice is confirmed.
-- [ ] Build AI tutoring, private conversation history, verified-answer reuse and quota safeguards.
 - [ ] Build administrator tools and secure role-based management.
 - [ ] Add remaining learning and administration routes, then verify the complete set and key flows.
 - [x] Match the Platform page to the supplied reference and animate sections on scroll.
 - [x] Rebuild the Platform, Solutions, Programs, Innovation and Research pages from the supplied designs.
 - [x] Give signed-in learners a separate portal workspace without the public website menu and footer.
+- [x] Coding playground (Python, JavaScript, HTML) in the portal.
+- [x] Final project per course, checked before the certificate unlocks; certificate page with print/PDF.
+- [x] Lesson chat: public discussion (reply, delete own, report) with AI check that warns on bad messages; private AI tutor per lesson kept in the browser.
+- [x] Admin page where the owner reviews reported messages and keeps or removes them (admin: neuraaiadmin@gmail.com, becomes admin on sign-up).
+- [x] Help page in the portal with an AI help bot.

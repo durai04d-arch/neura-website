@@ -81,4 +81,17 @@ export const cloudAws: Course = {
       ],
     },
   ],
+  capstone: {
+    title: "Plan and cost a cloud deployment",
+    brief: "Write a Python program that describes the cloud services a small web app needs, estimates the monthly bill and scales with visitor load.",
+    language: "python",
+    requirements: [
+      "Describes compute, storage and database resources as data, each with a price.",
+      "Has a function that calculates the total monthly cost of a setup.",
+      "Has a scaling rule that chooses the number of servers from the visitor load, with a minimum and a maximum.",
+      "Compares at least two setups and says which is cheaper for a given load.",
+      "Prints a clear cost report.",
+    ],
+    starterCode: "# Cloud deployment plan — final project\nresources = {\n    \"server\": {\"price_per_hour\": 0.023},\n    \"storage\": {\"price_per_gb_month\": 0.023},\n}\n\ndef monthly_cost(servers, storage_gb):\n    \"\"\"Return the estimated monthly bill.\"\"\"\n    return 0\n\ndef servers_needed(visitors_per_minute):\n    \"\"\"Return how many servers the load needs.\"\"\"\n    return 1\n\nprint(monthly_cost(servers_needed(500), 100))\n",
+  },
 };

@@ -99,4 +99,17 @@ export const webDevelopment: Course = {
       ],
     },
   ],
+  capstone: {
+    title: "Build a task board web page",
+    brief: "Build a single web page where a visitor can add tasks, mark them done and remove them.",
+    language: "html",
+    requirements: [
+      "Uses semantic HTML with a heading, a form and a list.",
+      "Lets the visitor add a task through the form; empty tasks are rejected.",
+      "Each task can be marked as done and can be deleted.",
+      "Shows a live count of tasks left to do.",
+      "Has its own CSS and adapts to a narrow phone screen.",
+    ],
+    starterCode: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>My task board</title>\n  <style>\n    body { font-family: system-ui, sans-serif; margin: 2rem; }\n  </style>\n</head>\n<body>\n  <h1>My task board</h1>\n  <!-- Add your form and task list here -->\n  <script>\n    // Add your JavaScript here\n  </script>\n</body>\n</html>\n",
+  },
 };

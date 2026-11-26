@@ -1,17 +1,18 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, ExternalLink, LayoutDashboard, LogOut } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, Flag, LayoutDashboard, LifeBuoy, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 
 import neuraLogo from "@/assets/neura-logo.png.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/site/site-frame";
 import { supabase } from "@/integrations/supabase/client";
-import { sessionQueryOptions } from "@/lib/learner";
+import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
 
 /** The signed-in learner's own bar: portal links only, no public website navigation. */
 function PortalHeader({ name }: { name: string | undefined }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: isAdmin } = useQuery(isAdminQueryOptions);
 
   async function signOut() {
     await queryClient.cancelQueries();
@@ -34,6 +35,17 @@ function PortalHeader({ name }: { name: string | undefined }) {
           <Link to="/courses" activeProps={{ className: "is-active" }}>
             <BookOpen aria-hidden="true" /> <span>Courses</span>
           </Link>
+          <Link to="/playground" activeProps={{ className: "is-active" }} aria-label="Playground">
+            <Code2 aria-hidden="true" /> <span>Playground</span>
+          </Link>
+          <Link to="/help" activeProps={{ className: "is-active" }} aria-label="Help">
+            <LifeBuoy aria-hidden="true" /> <span>Help</span>
+          </Link>
+          {isAdmin && (
+            <Link to="/admin/reports" activeProps={{ className: "is-active" }} aria-label="Reports">
+              <Flag aria-hidden="true" /> <span>Reports</span>
+            </Link>
+          )}
         </nav>
         <div className="portal-header__account">
           {name && <span className="portal-header__name">{name}</span>}

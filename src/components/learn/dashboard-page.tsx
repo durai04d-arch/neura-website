@@ -7,7 +7,7 @@ import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
 import { courses, getCourse, getCourseImage } from "@/lib/courses";
 import { completedLessonCount } from "@/lib/courses/progress";
-import { enrollmentsQueryOptions, sessionQueryOptions } from "@/lib/learner";
+import { certificatesQueryOptions, enrollmentsQueryOptions, sessionQueryOptions } from "@/lib/learner";
 
 export function LearnError({ error }: { error: unknown }) {
   const router = useRouter();
@@ -25,6 +25,7 @@ export function LearnError({ error }: { error: unknown }) {
 export function DashboardPage() {
   const { data: learner } = useQuery(sessionQueryOptions);
   const { data: enrollments } = useSuspenseQuery(enrollmentsQueryOptions);
+  const { data: certificates } = useSuspenseQuery(certificatesQueryOptions);
   const mine = enrollments.flatMap((enrollment) => {
     const course = getCourse(enrollment.course_id);
     return course ? [{ enrollment, course }] : [];
@@ -52,6 +53,7 @@ export function DashboardPage() {
                 const total = course.lessons.length;
                 const completed = completedLessonCount(enrollment, total);
                 const next = Math.min(completed + 1, total);
+                const certified = certificates.some((item) => item.course_id === course.id);
                 return (
                   <article key={course.id} className="learn-enrolled__item">
                     <img src={getCourseImage(course.id)} alt="" loading="lazy" />
@@ -59,14 +61,18 @@ export function DashboardPage() {
                       <p className="learn-card__category">{course.category}</p>
                       <h3>{course.title}</h3>
                       <p className="learn-enrolled__status">
-                        {completed === total ? "Course complete" : `${completed} of ${total} lessons done · next: ${course.lessons[next - 1]?.title}`}
+                        {certified ? "Certificate earned" : completed === total ? "All lessons done · final project to go" : `${completed} of ${total} lessons done · next: ${course.lessons[next - 1]?.title}`}
                       </p>
                       <ProgressBar percent={enrollment.progress_percent} label={`${course.title} progress`} />
                     </div>
                     <Button asChild>
-                      <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(next) }}>
-                        {completed === total ? "Review" : completed === 0 ? "Start" : "Continue"} <ArrowRight aria-hidden="true" />
-                      </Link>
+                      {certified ? (
+                        <Link to="/certificate/$courseId" params={{ courseId: course.id }}>View certificate <ArrowRight aria-hidden="true" /></Link>
+                      ) : completed === total ? (
+                        <Link to="/learn/$courseId/project" params={{ courseId: course.id }}>Final project <ArrowRight aria-hidden="true" /></Link>
+                      ) : (
+                        <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(next) }}>{completed === 0 ? "Start" : "Continue"} <ArrowRight aria-hidden="true" /></Link>
+                      )}
                     </Button>
                   </article>
                 );

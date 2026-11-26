@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { courses } from "@/lib/courses";
-import { completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
+import { canEarnCertificate, isCapstonePassed, isCapstoneUnlocked, completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
 
 describe("course content", () => {
   it("has 5 courses with 42 lessons, each with a video and a valid quiz", () => {
@@ -44,5 +44,28 @@ describe("course progress", () => {
 
   it("never moves a learner backwards when an old lesson is repeated", () => {
     expect(progressAfterLesson(1, 8, { current_lesson: 5, progress_percent: 50 })).toEqual({ current_lesson: 5, progress_percent: 50 });
+  });
+});
+
+describe("final project and certificate", () => {
+  it("gives every course a final project with requirements", () => {
+    for (const course of courses) expect(course.capstone.requirements.length).toBeGreaterThan(0);
+  });
+
+  it("opens the final project only after every lesson is complete", () => {
+    expect(isCapstoneUnlocked(7, 8)).toBe(false);
+    expect(isCapstoneUnlocked(8, 8)).toBe(true);
+  });
+
+  it("passes the final project only when every requirement is met", () => {
+    expect(isCapstonePassed([true, true, false], 3)).toBe(false);
+    expect(isCapstonePassed([true, true], 3)).toBe(false);
+    expect(isCapstonePassed([true, true, true], 3)).toBe(true);
+  });
+
+  it("awards a certificate only with all lessons done and the final project passed", () => {
+    expect(canEarnCertificate(8, 8, false)).toBe(false);
+    expect(canEarnCertificate(7, 8, true)).toBe(false);
+    expect(canEarnCertificate(8, 8, true)).toBe(true);
   });
 });
