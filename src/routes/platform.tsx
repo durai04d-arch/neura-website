@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PublicPage } from "@/components/site/site-frame";
-import { sitePages } from "@/lib/site-content";
+import { PlatformExperience } from "@/components/site/platform-experience";
+import { SiteHeader } from "@/components/site/site-frame";
 
 export const Route = createFileRoute("/platform")({
   head: () => ({
@@ -25,5 +25,10 @@ export const Route = createFileRoute("/platform")({
 });
 
 function PlatformPage() {
-  return <PublicPage page={sitePages.platform} />;
+  return (
+    <div className="site-shell">
+      <SiteHeader />
+      <PlatformExperience />
+    </div>
+  );
 }

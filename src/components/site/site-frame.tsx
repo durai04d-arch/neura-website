@@ -50,7 +50,7 @@ const footerLinks: { label: string; to: RoutePath }[] = [
   { label: "Student Portal", to: "/courses" },
 ];
 
-function SiteHeader() {
+export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-container site-header__inner">
