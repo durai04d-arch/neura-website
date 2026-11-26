@@ -10,19 +10,28 @@ import { z } from "zod";
 import { courses, getCourse, type Course } from "@/lib/courses";
 
 const MODEL = "openai/gpt-6.1-sol";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
-/** Calls Gemini's OpenAI-compatible endpoint when GEMINI_API_KEY is set (e.g. on Vercel). */
+/** Calls Gemini's OpenAI-compatible endpoint when GEMINI_API_KEY is set (e.g. on Vercel), trying fallback models. */
 async function geminiFetch(body: Record<string, unknown>, signal?: AbortSignal): Promise<Response> {
-  const res = await fetch(GEMINI_URL, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${process.env["GEMINI_API_KEY"]}` },
-    body: JSON.stringify({ model: GEMINI_MODEL, ...body }),
-    signal: signal ?? null,
-  });
-  if (!res.ok) throw Object.assign(new Error(`Gemini ${res.status}: ${await res.text()}`), { geminiStatus: res.status });
-  return res;
+  const key = (process.env["GEMINI_API_KEY"] ?? "").trim();
+  let last: Error | null = null;
+  for (const model of GEMINI_MODELS) {
+    const res = await fetch(GEMINI_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model, ...body }),
+      signal: signal ?? null,
+    });
+    if (res.ok) return res;
+    const text = await res.text();
+    console.error(`[portal-ai] gemini ${model} ${res.status}: ${text.slice(0, 500)}`);
+    last = Object.assign(new Error(`Gemini ${res.status}: ${text}`), { geminiStatus: res.status });
+    // Only retry another model when the model itself is unavailable or overloaded.
+    if (![400, 404, 429, 500, 503].includes(res.status)) break;
+  }
+  throw last ?? new Error("Gemini request failed");
 }
 
 const chatSchema = z.object({
