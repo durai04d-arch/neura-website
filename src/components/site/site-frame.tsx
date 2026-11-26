@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
@@ -11,7 +12,8 @@ import {
 
 import neuraLogo from "@/assets/neura-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { courseCatalogue, sitePages, type SitePageDefinition } from "@/lib/site-content";
+import { sessionQueryOptions } from "@/lib/learner";
+import { sitePages, type SitePageDefinition } from "@/lib/site-content";
 
 type RoutePath =
   | "/"
@@ -51,6 +53,20 @@ const footerLinks: { label: string; to: RoutePath }[] = [
   { label: "Student Portal", to: "/courses" },
 ];
 
+/** Signed-in learners go straight to their courses; everyone else sees the catalogue. */
+function PortalLink() {
+  const { data: learner } = useQuery(sessionQueryOptions);
+  return (
+    <Button asChild size="sm" className="site-header__cta">
+      {learner ? (
+        <Link to="/dashboard">My learning <ArrowRight aria-hidden="true" /></Link>
+      ) : (
+        <Link to="/courses">Student Portal <ArrowRight aria-hidden="true" /></Link>
+      )}
+    </Button>
+  );
+}
+
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -66,11 +82,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="site-header__actions">
-          <Button asChild size="sm" className="site-header__cta">
-            <Link to="/courses">
-              Student Portal <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
+          <PortalLink />
           <details className="site-mobile-menu">
             <summary aria-label="Open navigation menu">
               <Menu aria-hidden="true" />
@@ -94,7 +106,7 @@ export function SiteHeader() {
   );
 }
 
-function SiteFooter() {
+export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-container">
@@ -281,46 +293,6 @@ export function PublicPage({ page }: { page: SitePageDefinition }) {
           <Button asChild size="lg">
             <Link to="/programs">Explore programs <ArrowRight aria-hidden="true" /></Link>
           </Button>
-        </div>
-      </section>
-    </SiteFrame>
-  );
-}
-
-export function CourseCataloguePage() {
-  return (
-    <SiteFrame>
-      <section className="site-page-intro site-page-intro--compact">
-        <div className="site-container site-page-intro__inner">
-          <p className="site-kicker"><span /> THE LEARNING CATALOGUE</p>
-          <h1 className="site-display">Choose a direction. Build a skill.</h1>
-          <p className="site-page-intro__description">Explore the subjects currently represented in the NEURA learning catalogue.</p>
-        </div>
-      </section>
-      <section className="site-content-section site-courses-section">
-        <div className="site-container">
-          <div className="site-course-grid">
-            {courseCatalogue.map((course, index) => (
-              <article className="site-course" key={course.title}>
-                <div className="site-course__topline"><span>0{index + 1}</span><span>{course.category}</span></div>
-                <h2>{course.title}</h2>
-                <div className="site-course__meta">
-                  <span>{course.difficulty}</span><span>{course.duration}</span><span>{course.lessons} lessons</span>
-                </div>
-                <div className="site-course__mark"><BookOpen aria-hidden="true" /><span>NEURA learning path</span></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="site-page-close">
-        <div className="site-container site-page-close__inner">
-          <div>
-            <p className="site-kicker">LEARN WITH PURPOSE</p>
-            <h2 className="site-display">The next step is yours.</h2>
-            <p>Explore NEURA’s approach to guided, practical learning.</p>
-          </div>
-          <Button asChild size="lg"><Link to="/platform">Discover the platform <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </section>
     </SiteFrame>

@@ -1,0 +1,160 @@
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { Link, Navigate } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, PlayCircle } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
+import { Button } from "@/components/ui/button";
+import type { Course, Lesson } from "@/lib/courses";
+import { completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
+import { enrollmentsQueryOptions, saveProgress } from "@/lib/learner";
+
+export function LessonPage({ course, lessonNumber }: { course: Course; lessonNumber: number }) {
+  const queryClient = useQueryClient();
+  const { data: enrollments } = useSuspenseQuery(enrollmentsQueryOptions);
+  const enrollment = enrollments.find((item) => item.course_id === course.id);
+  const total = course.lessons.length;
+  const completed = completedLessonCount(enrollment, total);
+  const lesson = course.lessons[lessonNumber - 1];
+
+  const complete = useMutation({
+    mutationFn: async () => {
+      if (!enrollment) return;
+      await saveProgress(enrollment.id, progressAfterLesson(lessonNumber, total, enrollment));
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: enrollmentsQueryOptions.queryKey }),
+    onError: (error) => toast.error(error.message),
+  });
+
+  if (!enrollment || !lesson) return <Navigate to="/courses/$courseId" params={{ courseId: course.id }} replace />;
+  if (!isLessonUnlocked(lessonNumber, completed)) {
+    return <Navigate to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(Math.min(completed + 1, total)) }} replace />;
+  }
+
+  const done = lessonNumber <= completed;
+
+  return (
+    <LearnFrame>
+      <div className="learn-player">
+        <div className="site-container learn-player__grid">
+          <div className="learn-player__main">
+            <Link to="/courses/$courseId" params={{ courseId: course.id }} className="learn-back"><ArrowLeft aria-hidden="true" /> {course.title}</Link>
+            <div className="learn-video">
+              <iframe
+                key={lesson.videoId}
+                src={`https://www.youtube-nocookie.com/embed/${lesson.videoId}?rel=0`}
+                title={lesson.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            <p className="learn-player__count">Lesson {lessonNumber} of {total} · {lesson.minutes} min</p>
+            <h1 className="site-display">{lesson.title}</h1>
+            <p className="learn-player__summary">{lesson.summary}</p>
+
+            <section className="learn-notes" aria-labelledby="notes-title">
+              <h2 id="notes-title">Key points</h2>
+              <ul>{lesson.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            </section>
+
+            <LessonQuiz
+              key={`${course.id}-${lessonNumber}`}
+              lesson={lesson}
+              done={done}
+              saving={complete.isPending}
+              onPass={() => complete.mutate()}
+              next={
+                lessonNumber < total ? (
+                  <Button asChild>
+                    <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(lessonNumber + 1) }}>Next lesson <ArrowRight aria-hidden="true" /></Link>
+                  </Button>
+                ) : (
+                  <Button asChild><Link to="/dashboard">Course complete — back to my learning <ArrowRight aria-hidden="true" /></Link></Button>
+                )
+              }
+            />
+          </div>
+
+          <aside className="learn-sidebar" aria-label="Course lessons">
+            <h2>{course.title}</h2>
+            <ProgressBar percent={enrollment.progress_percent} label="Course progress" />
+            <ol>
+              {course.lessons.map((item, index) => {
+                const number = index + 1;
+                const open = isLessonUnlocked(number, completed);
+                const Icon = number <= completed ? CheckCircle2 : open ? PlayCircle : Lock;
+                const content = (
+                  <>
+                    <Icon aria-hidden="true" className={number <= completed ? "is-done" : undefined} />
+                    <span>{number}. {item.title}<small>{item.minutes} min{open ? "" : " · locked"}</small></span>
+                  </>
+                );
+                return (
+                  <li key={item.title}>
+                    {open ? (
+                      <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(number) }} className={number === lessonNumber ? "is-current" : undefined} aria-current={number === lessonNumber ? "page" : undefined}>{content}</Link>
+                    ) : (
+                      <div className="is-locked">{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </LearnFrame>
+  );
+}
+
+function LessonQuiz({ lesson, done, saving, onPass, next }: { lesson: Lesson; done: boolean; saving: boolean; onPass: () => void; next: React.ReactNode }) {
+  const [answers, setAnswers] = useState<(number | undefined)[]>([]);
+  const [checked, setChecked] = useState(false);
+  const allAnswered = lesson.quiz.every((_, index) => answers[index] !== undefined);
+  const passed = checked && isQuizPassed(lesson, answers);
+
+  function check() {
+    setChecked(true);
+    if (isQuizPassed(lesson, answers) && !done) onPass();
+  }
+
+  return (
+    <section className="learn-quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quick check</h2>
+      <p className="learn-quiz__lead">{done ? "You've completed this lesson. You can retake the quiz any time." : "Answer every question correctly to complete this lesson and unlock the next one."}</p>
+      {lesson.quiz.map((question, index) => {
+        const correct = answers[index] === question.answer;
+        return (
+          <fieldset key={question.prompt} className="learn-quiz__question">
+            <legend>{index + 1}. {question.prompt}</legend>
+            {question.options.map((option, optionIndex) => (
+              <label key={option} className={answers[index] === optionIndex ? "is-selected" : undefined}>
+                <input
+                  type="radio"
+                  name={`question-${index}`}
+                  checked={answers[index] === optionIndex}
+                  onChange={() => {
+                    setChecked(false);
+                    setAnswers((current) => { const copy = [...current]; copy[index] = optionIndex; return copy; });
+                  }}
+                />
+                {option}
+              </label>
+            ))}
+            {checked && <p className={correct ? "learn-quiz__mark is-right" : "learn-quiz__mark is-wrong"} role="status">{correct ? "Correct" : "Not quite — try again"}</p>}
+          </fieldset>
+        );
+      })}
+      <div className="learn-quiz__actions">
+        {(passed || done) && !saving ? (
+          <>
+            {passed && <p className="learn-quiz__result" role="status"><CheckCircle2 aria-hidden="true" /> Lesson complete</p>}
+            {next}
+          </>
+        ) : null}
+        {!passed && <Button onClick={check} disabled={!allAnswered || saving} variant={done ? "outline" : "default"}>{saving ? "Saving…" : "Check answers"}</Button>}
+      </div>
+    </section>
+  );
+}

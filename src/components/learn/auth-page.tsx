@@ -1,0 +1,103 @@
+import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
+
+import { LearnFrame } from "@/components/learn/learn-frame";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
+import { sessionQueryOptions } from "@/lib/learner";
+
+/** Only same-site paths are followed after sign-in. */
+function safePath(path: string | undefined): string {
+  return path && path.startsWith("/") && !path.startsWith("//") ? path : "/dashboard";
+}
+
+export function AuthPage({ redirect }: { redirect: string | undefined }) {
+  const router = useRouter();
+  const { data: learner } = useQuery(sessionQueryOptions);
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (learner) router.history.replace(safePath(redirect));
+  }, [learner, redirect, router]);
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    if (mode === "signin") {
+      const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
+      if (failure) setError("That email and password don't match. Please try again.");
+    } else {
+      const { data, error: failure } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name.trim() } },
+      });
+      if (failure) setError(failure.message);
+      else if (!data.session) setNotice("Almost there — open the link we emailed you to confirm your account.");
+    }
+    setBusy(false);
+  }
+
+  async function social(provider: "google" | "lovable") {
+    setError(null);
+    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
+    if (result.error) setError("We couldn't sign you in. Please try again.");
+  }
+
+  return (
+    <LearnFrame>
+      <section className="learn-auth">
+        <div className="learn-auth__card">
+          <p className="site-kicker"><span /> STUDENT PORTAL</p>
+          <h1 className="site-display">{mode === "signin" ? "Welcome back." : "Create your account."}</h1>
+          <p className="learn-auth__lead">Enrol in courses and pick up exactly where you left off.</p>
+
+          <div className="learn-auth__social">
+            <Button type="button" variant="outline" onClick={() => social("google")}>Continue with Google</Button>
+            <Button type="button" variant="outline" onClick={() => social("lovable")}>Continue with Lovable</Button>
+          </div>
+          <p className="learn-auth__divider"><span>or use email</span></p>
+
+          <form onSubmit={submit} className="learn-auth__form">
+            {mode === "signup" && (
+              <div>
+                <Label htmlFor="auth-name">Your name</Label>
+                <Input id="auth-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={80} />
+              </div>
+            )}
+            <div>
+              <Label htmlFor="auth-email">Email</Label>
+              <Input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+            </div>
+            <div>
+              <Label htmlFor="auth-password">Password</Label>
+              <Input id="auth-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "signin" ? "current-password" : "new-password"} required minLength={8} />
+            </div>
+            {error && <p className="learn-auth__error" role="alert">{error}</p>}
+            {notice && <p className="learn-auth__notice" role="status">{notice}</p>}
+            <Button type="submit" size="lg" disabled={busy}>{busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}</Button>
+          </form>
+
+          <p className="learn-auth__switch">
+            {mode === "signin" ? "New to NEURA?" : "Already have an account?"}{" "}
+            <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(null); setNotice(null); }}>
+              {mode === "signin" ? "Create an account" : "Sign in"}
+            </button>
+          </p>
+        </div>
+      </section>
+    </LearnFrame>
+  );
+}

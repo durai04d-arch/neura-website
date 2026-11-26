@@ -35,3 +35,6 @@ use the editor.
 - Store authorization roles only in a separate protected `user_roles` table, never on profiles or auth user metadata, and verify privileges server-side to prevent client-controlled role escalation.
 - Render rich marketing pages through the data-driven `ShowcasePage` component from page definitions in `src/lib/showcase-content.ts`; one renderer keeps sections and motion consistent across pages.
 - Mark every navigable page section with `data-nav-label` and let the shared `SectionNav` discover them; one sub-bar then stays in sync with any page's sections without per-page link lists.
+- Keep course content (lessons, YouTube video ids, notes, quizzes, practice tasks) in typed files under `src/lib/courses`, one file per course; the database stores only learner accounts, enrolments and progress, which keeps it small and content editable without admin tooling.
+- Keep progress rules (unlocking, quiz pass, percentage) as pure functions in `src/lib/courses/progress.ts` and student UI in `src/components/learn`; rules stay testable and apart from the public brand pages.
+- Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.

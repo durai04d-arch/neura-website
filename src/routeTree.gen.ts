@@ -10,10 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AcademicHubRouteImport } from './routes/academic-hub'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as InnovationRouteImport } from './routes/innovation'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as ProgramsRouteImport } from './routes/programs'
@@ -21,10 +22,18 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as CoursesIndexRouteImport } from './routes/courses.index'
+import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as AuthenticatedLearnCourseIdLessonRouteImport } from './routes/_authenticated/learn.$courseId.$lesson'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -37,14 +46,14 @@ const AcademicHubRoute = AcademicHubRouteImport.update({
   path: '/academic-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CoursesRoute = CoursesRouteImport.update({
-  id: '/courses',
-  path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InnovationRoute = InnovationRouteImport.update({
@@ -82,13 +91,34 @@ const SolutionsRoute = SolutionsRouteImport.update({
   path: '/solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
+  id: '/courses/$courseId',
+  path: '/courses/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedLearnCourseIdLessonRoute =
+  AuthenticatedLearnCourseIdLessonRouteImport.update({
+    id: '/learn/$courseId/$lesson',
+    path: '/learn/$courseId/$lesson',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/academic-hub': typeof AcademicHubRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/courses': typeof CoursesRoute
   '/innovation': typeof InnovationRoute
   '/platform': typeof PlatformRoute
   '/programs': typeof ProgramsRoute
@@ -96,13 +126,17 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/academic-hub': typeof AcademicHubRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/courses': typeof CoursesRoute
   '/innovation': typeof InnovationRoute
   '/platform': typeof PlatformRoute
   '/programs': typeof ProgramsRoute
@@ -110,14 +144,19 @@ export interface FileRoutesByTo {
   '/research': typeof ResearchRoute
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses': typeof CoursesIndexRoute
+  '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/academic-hub': typeof AcademicHubRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
-  '/courses': typeof CoursesRoute
   '/innovation': typeof InnovationRoute
   '/platform': typeof PlatformRoute
   '/programs': typeof ProgramsRoute
@@ -125,6 +164,10 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/_authenticated/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -132,8 +175,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/academic-hub'
+    | '/auth'
     | '/contact'
-    | '/courses'
     | '/innovation'
     | '/platform'
     | '/programs'
@@ -141,13 +184,17 @@ export interface FileRouteTypes {
     | '/research'
     | '/resources'
     | '/solutions'
+    | '/dashboard'
+    | '/courses/$courseId'
+    | '/courses/'
+    | '/learn/$courseId/$lesson'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/academic-hub'
+    | '/auth'
     | '/contact'
-    | '/courses'
     | '/innovation'
     | '/platform'
     | '/programs'
@@ -155,13 +202,18 @@ export interface FileRouteTypes {
     | '/research'
     | '/resources'
     | '/solutions'
+    | '/dashboard'
+    | '/courses/$courseId'
+    | '/courses'
+    | '/learn/$courseId/$lesson'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/academic-hub'
+    | '/auth'
     | '/contact'
-    | '/courses'
     | '/innovation'
     | '/platform'
     | '/programs'
@@ -169,14 +221,19 @@ export interface FileRouteTypes {
     | '/research'
     | '/resources'
     | '/solutions'
+    | '/_authenticated/dashboard'
+    | '/courses/$courseId'
+    | '/courses/'
+    | '/_authenticated/learn/$courseId/$lesson'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AcademicHubRoute: typeof AcademicHubRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
-  CoursesRoute: typeof CoursesRoute
   InnovationRoute: typeof InnovationRoute
   PlatformRoute: typeof PlatformRoute
   ProgramsRoute: typeof ProgramsRoute
@@ -184,6 +241,8 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ResourcesRoute: typeof ResourcesRoute
   SolutionsRoute: typeof SolutionsRoute
+  CoursesCourseIdRoute: typeof CoursesCourseIdRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -193,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -209,18 +275,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcademicHubRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/courses': {
-      id: '/courses'
-      path: '/courses'
-      fullPath: '/courses'
-      preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/innovation': {
@@ -272,15 +338,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/courses/': {
+      id: '/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/$courseId': {
+      id: '/courses/$courseId'
+      path: '/courses/$courseId'
+      fullPath: '/courses/$courseId'
+      preLoaderRoute: typeof CoursesCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/learn/$courseId/$lesson': {
+      id: '/_authenticated/learn/$courseId/$lesson'
+      path: '/learn/$courseId/$lesson'
+      fullPath: '/learn/$courseId/$lesson'
+      preLoaderRoute: typeof AuthenticatedLearnCourseIdLessonRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedLearnCourseIdLessonRoute: typeof AuthenticatedLearnCourseIdLessonRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedLearnCourseIdLessonRoute: AuthenticatedLearnCourseIdLessonRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AcademicHubRoute: AcademicHubRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
-  CoursesRoute: CoursesRoute,
   InnovationRoute: InnovationRoute,
   PlatformRoute: PlatformRoute,
   ProgramsRoute: ProgramsRoute,
@@ -288,6 +396,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ResourcesRoute: ResourcesRoute,
   SolutionsRoute: SolutionsRoute,
+  CoursesCourseIdRoute: CoursesCourseIdRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
