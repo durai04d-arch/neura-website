@@ -16,6 +16,8 @@ import prototypeProject from "@/assets/platform-prototype-project.jpg";
 import robotProject from "@/assets/platform-robot-project.jpg";
 import type { SitePageDefinition } from "@/lib/site-content";
 
+export const platformInnovationImage = deviceProject;
+
 export const platformPageIntro: SitePageDefinition = {
   eyebrow: "The NEURA Platform",
   title: "Intelligence in motion.",

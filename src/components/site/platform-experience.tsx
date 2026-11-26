@@ -13,6 +13,7 @@ import {
   platformExcellenceCards,
   platformFooterLinks,
   platformHeroTitle,
+  platformInnovationImage,
   platformInnovationLink,
   platformPageIntro,
   platformProjects,
@@ -183,7 +184,7 @@ export function PlatformExperience() {
           </div>
           <img
             className="platform-innovation__image"
-            src={platformProjects[0].image}
+            src={platformInnovationImage}
             alt="An intelligent-device prototype on an electronics research bench"
             data-platform-reveal
           />
