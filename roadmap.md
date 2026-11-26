@@ -11,3 +11,4 @@
 - [ ] Build administrator tools and secure role-based management.
 - [ ] Add remaining learning and administration routes, then verify the complete set and key flows.
 - [x] Match the Platform page to the supplied reference and animate sections on scroll.
+- [x] Rebuild the Platform, Solutions, Programs, Innovation and Research pages from the supplied designs.

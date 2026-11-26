@@ -33,3 +33,4 @@ use the editor.
 
 - Keep public pages as TanStack file routes with shared presentation in `src/components/site` and content data in `src/lib`; this keeps the public brand separate from student and admin experiences.
 - Store authorization roles only in a separate protected `user_roles` table, never on profiles or auth user metadata, and verify privileges server-side to prevent client-controlled role escalation.
+- Render rich marketing pages through the data-driven `ShowcasePage` component from page definitions in `src/lib/showcase-content.ts`; one renderer keeps sections and motion consistent across pages.

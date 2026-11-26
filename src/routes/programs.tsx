@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PublicPage } from "@/components/site/site-frame";
-import { sitePages } from "@/lib/site-content";
+import { ShowcasePage } from "@/components/site/showcase-page";
+import { showcasePages } from "@/lib/showcase-content";
 
 export const Route = createFileRoute("/programs")({
   head: () => ({
@@ -25,5 +25,5 @@ export const Route = createFileRoute("/programs")({
 });
 
 function ProgramsPage() {
-  return <PublicPage page={sitePages.programs} />;
+  return <ShowcasePage page={showcasePages.programs} />;
 }
