@@ -16,6 +16,7 @@ import {
   platformHeroTitle,
   platformInnovationImage,
   platformInnovationLink,
+  platformLeadership,
   platformPageIntro,
   platformProjects,
   platformProjectsLink,
@@ -168,6 +169,23 @@ export function PlatformExperience() {
               </article>
             ))}
           </div>
+          <div className="platform-leadership" data-platform-reveal>
+            <figure className="platform-leadership__person">
+              <img src={platformLeadership.photo} alt={`Portrait of ${platformLeadership.name}`} />
+              <figcaption>
+                <strong>{platformLeadership.name}</strong>
+                <span>{platformLeadership.role}</span>
+              </figcaption>
+            </figure>
+            <div className="platform-leadership__copy">
+              <h3>Vision</h3>
+              <p>{platformLeadership.vision}</p>
+              <h3>Mission</h3>
+              <ol>
+                {platformLeadership.mission.map((item) => <li key={item}>{item}</li>)}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -187,7 +205,7 @@ export function PlatformExperience() {
           <img
             className="platform-innovation__image"
             src={platformInnovationImage}
-            alt="An intelligent-device prototype on an electronics research bench"
+            alt="Students building an Arduino circuit with a display"
             data-platform-reveal
           />
         </div>
@@ -218,9 +236,10 @@ export function PlatformExperience() {
             <h2>A timeline of making.</h2>
           </header>
           <ol className="platform-timeline__list">
-            {platformActivities.map(({ year, description }) => (
+            {platformActivities.map(({ year, description, image, alt }) => (
               <li key={year} data-platform-reveal>
                 <span className="platform-timeline__dot" aria-hidden="true" />
+                <img className="platform-timeline__photo" src={image} alt={alt} loading="lazy" />
                 <h3>{year}</h3>
                 <p>{description}</p>
               </li>

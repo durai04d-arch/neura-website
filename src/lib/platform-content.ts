@@ -11,12 +11,30 @@ import {
   Users,
 } from "lucide-react";
 
-import deviceProject from "@/assets/platform-device-project.jpg";
-import prototypeProject from "@/assets/platform-prototype-project.jpg";
-import robotProject from "@/assets/platform-robot-project.jpg";
+import facultyPhoto from "@/assets/neura-faculty-marthandan.jpg.asset.json";
+import inaugurationAddress from "@/assets/neura-inauguration-address.jpg.asset.json";
+import inaugurationLamp from "@/assets/neura-inauguration-lamp.jpg.asset.json";
+import hrVisit from "@/assets/neura-industry-hr-visit.jpg.asset.json";
+import prototypingA from "@/assets/neura-iot-prototyping-a.jpg.asset.json";
+import prototypingB from "@/assets/neura-iot-prototyping-b.jpg.asset.json";
+import jetsonWorkshop from "@/assets/neura-jetson-workshop.jpg.asset.json";
+import labTraining from "@/assets/neura-lab-training.jpg.asset.json";
 import type { SitePageDefinition } from "@/lib/site-content";
 
-export const platformInnovationImage = deviceProject;
+export const platformInnovationImage = prototypingA.url;
+
+export const platformLeadership = {
+  photo: facultyPhoto.url,
+  name: "Mr. T. Marthandan",
+  role: "Faculty In-charge / Manager, AP/ECE",
+  vision:
+    "To improve employable skills in Artificial Intelligence and build deployable intelligent devices for global problems.",
+  mission: [
+    "Propagate AI knowledge across diverse domains.",
+    "Develop intelligent devices that aid human lives.",
+    "Resurrect hidden cultures in education to improve human mental stability.",
+  ],
+};
 
 export const platformPageIntro: SitePageDefinition = {
   eyebrow: "The NEURA Platform",
@@ -64,41 +82,52 @@ export const platformCollaborators = [
 export const platformActivities = [
   {
     year: "2022–23",
-    description: "Centre inauguration, AI and ML internships, product development training.",
+    description:
+      "Centre of Excellence inaugurated on 17.02.2022 by Mr. Suresh Kumar G, Founder & CEO of Pepul; AI, ML and IoT product development internships.",
+    image: inaugurationLamp.url,
+    alt: "Mr. Suresh Kumar G lighting the lamp at the NeuraAI Centre of Excellence inauguration",
   },
   {
     year: "2023–24",
-    description: "Faculty development, Data Science, NLP, IoT and Generative AI programmes.",
+    description:
+      "Industry-sponsored faculty development on AI and ML, a Generative AI workshop on AI agents, and a visit by 10+ industry HR leaders.",
+    image: hrVisit.url,
+    alt: "Industry HR leaders visiting the NeuraAI lab",
   },
   {
     year: "2024–25",
-    description: "AI-IoT deployment on NVIDIA Jetson Nano and product development internships.",
+    description: "Value-added course on AI-IoT deployment with NVIDIA Jetson Nano boards; IoT sensor and device prototyping.",
+    image: jetsonWorkshop.url,
+    alt: "Students in a classroom session on NVIDIA Jetson Nano",
   },
   {
     year: "2025–26",
-    description: "Smart home, agricultural automation, Arduino and ESP8266 workshops.",
+    description:
+      "Low-cost Arduino UNO smart home and agricultural automation, “From Zero to IoT Hero” ESP8266 workshops and SpringFest rapid prototyping.",
+    image: prototypingB.url,
+    alt: "Students wiring a sensor circuit on a breadboard",
   },
 ];
 
 export const platformProjects = [
   {
-    image: deviceProject,
-    alt: "A student-built intelligent device prototype on an electronics workbench",
-    label: "Intelligent device",
+    image: labTraining.url,
+    alt: "Students at workstations during an AI and ML training session in the NeuraAI lab",
+    label: "AI & ML lab training",
     number: "01",
     className: "platform-gallery__item--feature",
   },
   {
-    image: prototypeProject,
-    alt: "A connected sensor and machine-learning prototype in a university lab",
-    label: "Prototype",
+    image: inaugurationAddress.url,
+    alt: "Guests and faculty at the opening address of the NeuraAI Centre of Excellence",
+    label: "Centre inauguration",
     number: "02",
     className: "platform-gallery__item--prototype",
   },
   {
-    image: robotProject,
-    alt: "A white humanoid research robot in a robotics laboratory",
-    label: "Field system",
+    image: prototypingA.url,
+    alt: "Students building an Arduino circuit with a display",
+    label: "IoT prototyping",
     number: "03",
     className: "platform-gallery__item--robot",
   },

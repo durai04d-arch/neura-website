@@ -1321,6 +1321,19 @@
 .platform-timeline__list li { position: relative; padding-top: 2.25rem; }
 .platform-timeline__dot { position: absolute; top: 0; left: 0; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--site-orange); box-shadow: 0 0 0 5px color-mix(in oklch, var(--site-orange) 20%, transparent); }
 .platform-timeline__list p { color: var(--site-muted); font-size: 0.95rem; line-height: 1.6; }
+.platform-timeline__photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.85rem; margin-bottom: 1.25rem; border: 1px solid var(--site-line); }
+
+/* Leadership */
+.platform-leadership { display: grid; gap: 2.5rem 4rem; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); align-items: center; margin-top: 4rem; padding-top: 3.5rem; border-top: 1px solid var(--site-line); }
+.platform-leadership__person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 1.25rem; border: 1px solid var(--site-line); }
+.platform-leadership__person figcaption { display: grid; gap: 0.2rem; margin-top: 1rem; }
+.platform-leadership__person strong { font-family: var(--font-editorial); font-size: 1.25rem; font-weight: 500; }
+.platform-leadership__person span { font-size: 0.85rem; color: var(--site-muted); }
+.platform-leadership__copy h3 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--site-orange); margin-bottom: 0.75rem; }
+.platform-leadership__copy h3:not(:first-child) { margin-top: 2rem; }
+.platform-leadership__copy > p { font-family: var(--font-editorial); font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.35; max-width: 40rem; }
+.platform-leadership__copy ol { display: grid; gap: 0.6rem; list-style: decimal; padding-left: 1.25rem; color: var(--site-muted); line-height: 1.6; }
+@media (max-width: 640px) { .platform-leadership { grid-template-columns: 1fr; } .platform-leadership__person { max-width: 12rem; } }
 
 /* Gallery */
 .platform-gallery__heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }

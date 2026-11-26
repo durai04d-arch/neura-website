@@ -18,3 +18,4 @@
 - [x] Lesson chat: public discussion (reply, delete own, report) with AI check that warns on bad messages; private AI tutor per lesson kept in the browser.
 - [x] Admin page where the owner reviews reported messages and keeps or removes them (admin: neuraaiadmin@gmail.com, becomes admin on sign-up).
 - [x] Help page in the portal with an AI help bot.
+- [x] Place the official NeuraAI photos, vision, mission and milestones on the Home and Innovation pages.
