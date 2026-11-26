@@ -1549,3 +1549,77 @@
   .showcase-orbit__node { --size: 3.9rem; --radius-o: 7.2rem; }
   .showcase-tiers ul { grid-auto-flow: row; }
 }
+
+/* Section sub-navigation: the section in view stays centred above the highlight bar. */
+.section-nav {
+  --section-per: 4;
+  position: sticky;
+  z-index: 20;
+  top: var(--site-header-h, 82px);
+  border-bottom: 1px solid var(--platform-night-line);
+  background: color-mix(in oklch, var(--platform-night) 92%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.section-nav__window {
+  position: relative;
+  width: min(100% - 32px, 860px);
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.section-nav__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(calc(50% - (var(--section-active, 0) + 0.5) * (100% / var(--section-per))));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.section-nav__track li { flex: 0 0 calc(100% / var(--section-per)); min-width: 0; }
+
+.section-nav__track button {
+  display: block;
+  width: 100%;
+  padding: 15px 10px 16px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--platform-night-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.section-nav__track button:hover,
+.section-nav__track button:focus-visible { color: var(--platform-night-text); outline: none; }
+.section-nav__track button.is-active { color: var(--site-orange); }
+
+.section-nav__bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(100% / var(--section-per) * 0.62);
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--site-orange);
+  transform: translateX(-50%);
+}
+
+.platform-page section[data-nav-label] { scroll-margin-top: calc(var(--site-header-h, 82px) + 48px); }
+
+@media (max-width: 640px) {
+  .section-nav { --section-per: 3; }
+  .section-nav__track button { padding-inline: 4px; font-size: 0.62rem; letter-spacing: 0.06em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-nav__track { transition: none; }
+}

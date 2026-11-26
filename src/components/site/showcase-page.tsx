@@ -4,6 +4,7 @@ import { ArrowRight, Check, Cpu, Send, Sparkles } from "lucide-react";
 
 import neuraLogo from "@/assets/neura-logo.png.asset.json";
 import platformHeroImage from "@/assets/platform-hero.jpg";
+import { SectionNav } from "@/components/site/section-nav";
 import { SiteHeader } from "@/components/site/site-frame";
 import { Button } from "@/components/ui/button";
 import { platformFooterLinks } from "@/lib/platform-content";
@@ -265,7 +266,8 @@ export function ShowcasePage({ page }: { page: ShowcasePageDefinition }) {
     <div className="site-shell">
       <SiteHeader />
       <main ref={pageRef} className="platform-page showcase-page">
-        <section className={`showcase-hero platform-dark-section${heroImage ? " showcase-hero--image" : ""}`}>
+        <SectionNav />
+        <section data-nav-label="Overview" className={`showcase-hero platform-dark-section${heroImage ? " showcase-hero--image" : ""}`}>
           {heroImage && (
             <>
               <img className="platform-hero__image" src={heroImage} alt="" />
@@ -289,7 +291,7 @@ export function ShowcasePage({ page }: { page: ShowcasePageDefinition }) {
         </section>
 
         {sections.map((section) => (
-          <section key={section.kicker} className={`showcase-section ${toneClass[section.tone]}`}>
+          <section key={section.kicker} data-nav-label={section.kicker.replace(/^\d+\s*\/\s*/, "")} className={`showcase-section ${toneClass[section.tone]}`}>
             <div className="platform-container">
               <header className="platform-section-intro" data-platform-reveal>
                 <div>
@@ -310,7 +312,7 @@ export function ShowcasePage({ page }: { page: ShowcasePageDefinition }) {
           </section>
         ))}
 
-        <section className="platform-next platform-dark-section">
+        <section data-nav-label={closing.kicker} className="platform-next platform-dark-section">
           <img className="platform-next__image" src={platformHeroImage} alt="" />
           <div className="platform-next__shade" aria-hidden="true" />
           <div className="platform-container platform-next__inner">

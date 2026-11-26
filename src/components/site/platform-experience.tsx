@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Cpu } from "lucide-react";
 
 import neuraLogo from "@/assets/neura-logo.png.asset.json";
 import platformHeroImage from "@/assets/platform-hero.jpg";
+import { SectionNav } from "@/components/site/section-nav";
 import { Button } from "@/components/ui/button";
 import {
   platformAboutCards,
@@ -56,7 +57,8 @@ export function PlatformExperience() {
 
   return (
     <main ref={pageRef} className="platform-page">
-      <section className="platform-hero" aria-labelledby="platform-hero-title">
+      <SectionNav />
+      <section data-nav-label="Overview" className="platform-hero" aria-labelledby="platform-hero-title">
         <img className="platform-hero__image" src={platformHeroImage} alt="" />
         <div className="platform-hero__shade" aria-hidden="true" />
         <div className="platform-hero__orbits" aria-hidden="true">
@@ -94,7 +96,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section id="platform-about" className="platform-about platform-dark-section">
+      <section id="platform-about" data-nav-label="About" className="platform-about platform-dark-section">
         <div className="platform-container">
           <header className="platform-section-intro platform-section-intro--dark" data-platform-reveal>
             <div>
@@ -120,7 +122,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-technology platform-dark-section">
+      <section data-nav-label="Technology" className="platform-technology platform-dark-section">
         <div className="platform-technology__stripes" aria-hidden="true" />
         <div className="platform-container platform-technology__inner">
           <header className="platform-section-intro platform-section-intro--dark" data-platform-reveal>
@@ -144,7 +146,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-excellence platform-light-section">
+      <section data-nav-label="Excellence" className="platform-excellence platform-light-section">
         <div className="platform-container">
           <header className="platform-section-intro platform-section-intro--light" data-platform-reveal>
             <div>
@@ -169,7 +171,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-innovation platform-dark-section">
+      <section data-nav-label="Innovation" className="platform-innovation platform-dark-section">
         <div className="platform-container platform-innovation__inner">
           <div className="platform-innovation__copy" data-platform-reveal>
             <p className="platform-kicker">04 / AI &amp; INNOVATION</p>
@@ -191,7 +193,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-collaboration platform-dark-section">
+      <section data-nav-label="Industry" className="platform-collaboration platform-dark-section">
         <div className="platform-container platform-collaboration__inner">
           <div className="platform-collaboration__copy" data-platform-reveal>
             <p className="platform-kicker">05 / INDUSTRY COLLABORATION</p>
@@ -209,7 +211,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-timeline platform-light-section">
+      <section data-nav-label="Events" className="platform-timeline platform-light-section">
         <div className="platform-container">
           <header className="platform-timeline__heading" data-platform-reveal>
             <p className="platform-kicker">06 / ACTIVITIES &amp; EVENTS</p>
@@ -227,7 +229,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-gallery platform-dark-section">
+      <section data-nav-label="Gallery" className="platform-gallery platform-dark-section">
         <div className="platform-container">
           <header className="platform-gallery__heading" data-platform-reveal>
             <div>
@@ -255,7 +257,7 @@ export function PlatformExperience() {
         </div>
       </section>
 
-      <section className="platform-next platform-dark-section">
+      <section data-nav-label="Get started" className="platform-next platform-dark-section">
         <img className="platform-next__image" src={platformHeroImage} alt="" />
         <div className="platform-next__shade" aria-hidden="true" />
         <div className="platform-container platform-next__inner">
