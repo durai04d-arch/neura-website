@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { format } from "date-fns";
 import { ShieldCheck, ShieldOff } from "lucide-react";
 import { toast } from "sonner";
 
 import { LearnFrame } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
-import { setAdminRole } from "@/lib/admin.functions";
+import { setAdminRole as setAdminRoleFn, type AdminRoleResult } from "@/lib/admin.functions";
 import { canChangeAdminRoles } from "@/lib/admin-rules";
 import { courses } from "@/lib/courses";
 import { adminOverviewQueryOptions, isAdminQueryOptions, reportedMessagesQueryOptions } from "@/lib/learner";
@@ -19,6 +20,7 @@ function formatDate(value: string): string {
 /** Admin overview: who is learning, how far they got, and who may manage the portal. */
 export function AdminDashboardPage() {
   const queryClient = useQueryClient();
+  const setAdminRole = useServerFn(setAdminRoleFn);
   const { data: isAdmin, isPending: checking } = useQuery(isAdminQueryOptions);
   const allowed = canChangeAdminRoles(isAdmin);
   const { data: overview, isPending, isError } = useQuery({ ...adminOverviewQueryOptions, enabled: allowed });
@@ -30,7 +32,8 @@ export function AdminDashboardPage() {
     void queryClient.invalidateQueries({ queryKey: isAdminQueryOptions.queryKey });
   };
   const changeRole = useMutation({
-    mutationFn: setAdminRole,
+    mutationFn: async (input: { userId: string; action: "grant" | "revoke" }): Promise<AdminRoleResult> =>
+      setAdminRole({ data: input }),
     onSuccess: (result) => {
       if (result.ok) {
         toast.success("Admin access updated.");

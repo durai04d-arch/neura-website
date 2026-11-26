@@ -8,8 +8,8 @@
 - [x] Build student accounts, registered courses, current course progress and YouTube lesson viewing (5 courses, 42 lessons, quiz per lesson).
 - [ ] Add simulations to lessons from content files.
 - [x] Keep the chosen public YouTube videos for lessons (owner confirmed).
-- [ ] Build administrator tools and secure role-based management.
-- [ ] Add remaining learning and administration routes, then verify the complete set and key flows.
+- [x] Build administrator tools and secure role-based management.
+- [x] Add remaining learning and administration routes, then verify the complete set and key flows.
 - [x] Match the Platform page to the supplied reference and animate sections on scroll.
 - [x] Rebuild the Platform, Solutions, Programs, Innovation and Research pages from the supplied designs.
 - [x] Give signed-in learners a separate portal workspace without the public website menu and footer.
