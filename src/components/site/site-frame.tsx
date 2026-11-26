@@ -1,3 +1,4 @@
+import { FlavorSwitcher } from "./flavor-switcher";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {
@@ -82,6 +83,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="site-header__actions">
+          <FlavorSwitcher />
           <PortalLink />
           <details className="site-mobile-menu">
             <summary aria-label="Open navigation menu">

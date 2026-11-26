@@ -1912,3 +1912,87 @@ a.learn-outline__row:hover { background: color-mix(in oklch, var(--site-orange) 
   .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-stats strong { font-size: 1.5rem; }
 }
+
+/* ---------- Design flavors (switch in header) ---------- */
+.flavor-switcher select {
+  height: 2.25rem; border-radius: var(--radius); border: 1px solid var(--site-line);
+  background: var(--site-panel); color: var(--site-ink); padding: 0 0.6rem; font: inherit; font-size: 0.8rem; cursor: pointer;
+}
+@media (max-width: 640px) { .flavor-switcher select { max-width: 8.5rem; } }
+
+/* Palo Alto: dark obsidian, precise, sharp, orange-red signal */
+[data-flavor="paloalto"] {
+  --radius: 0.125rem;
+  --font-body: "Manrope", Arial, sans-serif;
+  --font-editorial: "Manrope", Arial, sans-serif;
+  --background: oklch(0.14 0.005 260); --foreground: oklch(0.96 0.003 260);
+  --card: oklch(0.19 0.006 260); --card-foreground: oklch(0.96 0.003 260);
+  --popover: oklch(0.19 0.006 260); --popover-foreground: oklch(0.96 0.003 260);
+  --primary: oklch(0.66 0.21 35); --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.003 260); --secondary-foreground: oklch(0.14 0.005 260);
+  --muted: oklch(0.22 0.006 260); --muted-foreground: oklch(0.72 0.01 260);
+  --accent: oklch(0.25 0.01 260); --accent-foreground: oklch(0.96 0.003 260);
+  --border: oklch(0.3 0.01 260); --input: oklch(0.3 0.01 260); --ring: oklch(0.66 0.21 35);
+  --site-ink: oklch(0.96 0.003 260); --site-paper: oklch(0.14 0.005 260); --site-panel: oklch(0.19 0.006 260);
+  --site-muted: oklch(0.72 0.01 260); --site-line: oklch(0.3 0.01 260);
+  --site-orange: oklch(0.66 0.21 35); --site-cyan: oklch(0.75 0.14 200);
+  --platform-night: oklch(0.1 0.005 260); --platform-night-raised: oklch(0.17 0.006 260);
+  --platform-night-line: oklch(0.3 0.01 260); --platform-night-text: oklch(0.97 0 0); --platform-night-muted: oklch(0.72 0.01 260);
+}
+[data-flavor="paloalto"] h1, [data-flavor="paloalto"] h2 { letter-spacing: -0.03em; text-transform: none; font-weight: 800; }
+
+/* Salesforce: bright white, cloud blue, soft rounded cards */
+[data-flavor="salesforce"] {
+  --radius: 1.25rem;
+  --font-body: "Nunito Sans", Arial, sans-serif;
+  --font-editorial: "Nunito Sans", Arial, sans-serif;
+  --background: oklch(0.99 0.004 240); --foreground: oklch(0.27 0.06 255);
+  --card: oklch(1 0 0); --card-foreground: oklch(0.27 0.06 255);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.27 0.06 255);
+  --primary: oklch(0.56 0.17 250); --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.32 0.1 260); --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.96 0.015 240); --muted-foreground: oklch(0.48 0.04 255);
+  --accent: oklch(0.93 0.04 235); --accent-foreground: oklch(0.27 0.06 255);
+  --border: oklch(0.9 0.02 240); --input: oklch(0.9 0.02 240); --ring: oklch(0.56 0.17 250);
+  --site-ink: oklch(0.27 0.06 255); --site-paper: oklch(0.99 0.004 240); --site-panel: oklch(1 0 0);
+  --site-muted: oklch(0.48 0.04 255); --site-line: oklch(0.9 0.02 240);
+  --site-orange: oklch(0.56 0.17 250); --site-cyan: oklch(0.72 0.12 220); --site-yellow: oklch(0.86 0.14 90);
+  --platform-night: oklch(0.32 0.11 258); --platform-night-raised: oklch(0.38 0.11 258);
+  --platform-night-line: oklch(0.48 0.09 255); --platform-night-text: oklch(0.99 0 0); --platform-night-muted: oklch(0.88 0.03 240);
+  --shadow-soft: 0 18px 40px -24px color-mix(in oklch, oklch(0.56 0.17 250) 45%, transparent);
+}
+[data-flavor="salesforce"] article, [data-flavor="salesforce"] .activity-card { box-shadow: var(--shadow-soft); }
+
+/* Bangalore Tech hub: fresh emerald/teal, energetic, rounded */
+[data-flavor="bangalore"] {
+  --radius: 0.85rem;
+  --font-body: "Sora", Arial, sans-serif;
+  --font-editorial: "Sora", Arial, sans-serif;
+  --background: oklch(0.98 0.01 170); --foreground: oklch(0.22 0.04 190);
+  --card: oklch(1 0 0); --card-foreground: oklch(0.22 0.04 190);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.22 0.04 190);
+  --primary: oklch(0.65 0.15 165); --primary-foreground: oklch(0.15 0.03 190);
+  --secondary: oklch(0.25 0.05 195); --secondary-foreground: oklch(0.98 0.01 170);
+  --muted: oklch(0.95 0.02 170); --muted-foreground: oklch(0.45 0.04 190);
+  --accent: oklch(0.92 0.05 160); --accent-foreground: oklch(0.22 0.04 190);
+  --border: oklch(0.88 0.03 170); --input: oklch(0.88 0.03 170); --ring: oklch(0.65 0.15 165);
+  --site-ink: oklch(0.22 0.04 190); --site-paper: oklch(0.98 0.01 170); --site-panel: oklch(1 0 0);
+  --site-muted: oklch(0.45 0.04 190); --site-line: oklch(0.88 0.03 170);
+  --site-orange: oklch(0.65 0.15 165); --site-cyan: oklch(0.7 0.13 200); --site-yellow: oklch(0.88 0.16 110);
+  --platform-night: oklch(0.22 0.05 195); --platform-night-raised: oklch(0.28 0.06 190);
+  --platform-night-line: oklch(0.38 0.06 185); --platform-night-text: oklch(0.98 0.01 170); --platform-night-muted: oklch(0.82 0.04 175);
+}
+
+/* Full activity archive */
+.activity-archive { background: var(--site-paper); color: var(--site-ink); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.activity-archive__title { font-family: var(--font-editorial); font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.05; margin: 0.5rem 0 1.5rem; }
+.activity-archive__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.activity-archive__tab { border: 1px solid var(--site-line); background: var(--site-panel); color: var(--site-ink); padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; }
+.activity-archive__tab[aria-selected="true"] { background: var(--site-orange); border-color: var(--site-orange); color: var(--primary-foreground); }
+.activity-archive__list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.activity-card { background: var(--site-panel); border: 1px solid var(--site-line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: 0.75rem; align-content: start; }
+.activity-card__meta { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--site-muted); }
+.activity-card__type { color: var(--site-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.activity-card h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
+.activity-card__people { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: var(--site-muted); display: grid; gap: 0.25rem; }
+.activity-card__outcomes { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; display: grid; gap: 0.3rem; }

@@ -1,3 +1,4 @@
+import { ActivityArchive } from "./activity-archive";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Cpu } from "lucide-react";
@@ -247,6 +248,8 @@ export function PlatformExperience() {
           </ol>
         </div>
       </section>
+
+      <ActivityArchive />
 
       <section data-nav-label="Gallery" className="platform-gallery platform-dark-section">
         <div className="platform-container">
