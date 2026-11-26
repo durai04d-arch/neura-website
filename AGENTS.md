@@ -45,3 +45,4 @@ use the editor.
 - Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.
 - Wrap every student page in `LearnFrame`: it shows the portal bar (no public navigation or footer) to signed-in learners and the public site frame to visitors, so the portal stays separate from the website in one place.
 - Vercel builds use vercel.json with NITRO_PRESET=vercel; Lovable hosting ignores it, so both targets work from one config.
+- Flavor-specific layouts live in src/components/site/flavor-homes.tsx and are chosen by useFlavor() in the route; the NEURA flavor keeps the original components so each design stays independent.

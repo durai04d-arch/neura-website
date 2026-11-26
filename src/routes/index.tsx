@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PlatformExperience } from "@/components/site/platform-experience";
 import { SiteHeader } from "@/components/site/site-frame";
+import { BangaloreHome, PaloAltoHome, SalesforceHome } from "@/components/site/flavor-homes";
+import { useFlavor } from "@/components/site/flavor-switcher";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,10 +28,11 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [flavor] = useFlavor();
   return (
     <div className="site-shell">
       <SiteHeader />
-      <PlatformExperience />
+      {flavor === "paloalto" ? <PaloAltoHome /> : flavor === "salesforce" ? <SalesforceHome /> : flavor === "bangalore" ? <BangaloreHome /> : <PlatformExperience />}
     </div>
   );
 }
