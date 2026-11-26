@@ -10,6 +10,20 @@ import { z } from "zod";
 import { courses, getCourse, type Course } from "@/lib/courses";
 
 const MODEL = "openai/gpt-6.1-sol";
+const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+
+/** Calls Gemini's OpenAI-compatible endpoint when GEMINI_API_KEY is set (e.g. on Vercel). */
+async function geminiFetch(body: Record<string, unknown>, signal?: AbortSignal): Promise<Response> {
+  const res = await fetch(GEMINI_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${process.env["GEMINI_API_KEY"]}` },
+    body: JSON.stringify({ model: GEMINI_MODEL, ...body }),
+    signal: signal ?? null,
+  });
+  if (!res.ok) throw Object.assign(new Error(`Gemini ${res.status}: ${await res.text()}`), { geminiStatus: res.status });
+  return res;
+}
 
 const chatSchema = z.object({
   kind: z.enum(["tutor", "help"]),
@@ -73,6 +87,8 @@ function helpInstructions(): string {
 
 function aiFailure(error: unknown): Response {
   console.error("[portal-ai]", error);
+  const status = (error as { geminiStatus?: number })?.geminiStatus;
+  if (status === 429) return new Response("The AI assistant is busy. Please try again in a moment.", { status: 429 });
   if (error instanceof GatewayError) {
     if (error.httpStatus === 402) return new Response("The AI assistant is paused because its usage allowance has run out.", { status: 402 });
     if (error.httpStatus === 429) return new Response("The AI assistant is busy. Please try again in a moment.", { status: 429 });
@@ -93,6 +109,53 @@ export async function handlePortalChat(request: Request): Promise<Response> {
     instructions = course && lesson ? tutorInstructions(course, lesson) : null;
   }
   if (!instructions) return new Response("That lesson couldn't be found.", { status: 404 });
+
+  if (process.env["GEMINI_API_KEY"]) {
+    try {
+      const res = await geminiFetch(
+        {
+          stream: true,
+          messages: [
+            { role: "system", content: instructions },
+            ...messages.slice(-20).map((m) => ({ role: m.role, content: m.text })),
+          ],
+        },
+        request.signal,
+      );
+      const encoder = new TextEncoder();
+      const decoder = new TextDecoder();
+      const reader = res.body!.getReader();
+      const body = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          let buffer = "";
+          try {
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split("\n");
+              buffer = lines.pop() ?? "";
+              for (const line of lines) {
+                const data = line.trim().replace(/^data:\s*/, "");
+                if (!data || data === "[DONE]" || !line.trim().startsWith("data:")) continue;
+                try {
+                  const delta = JSON.parse(data).choices?.[0]?.delta?.content;
+                  if (delta) controller.enqueue(encoder.encode(delta));
+                } catch {}
+              }
+            }
+          } catch (error) {
+            console.error("[portal-ai] gemini stream", error);
+            controller.enqueue(encoder.encode("\n\n_The reply was interrupted. Please ask again._"));
+          }
+          controller.close();
+        },
+      });
+      return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+    } catch (error) {
+      return aiFailure(error);
+    }
+  }
 
   try {
     const stream = await streamResponse(
@@ -121,6 +184,18 @@ export async function handlePortalChat(request: Request): Promise<Response> {
 
 /** Asks for a JSON answer that follows `schema` and returns it parsed, or null if the AI gave none. */
 async function askJson(instructions: string, input: string, name: string, schema: Record<string, unknown>): Promise<unknown> {
+  if (process.env["GEMINI_API_KEY"]) {
+    const res = await geminiFetch({
+      messages: [{ role: "system", content: instructions }, { role: "user", content: input }],
+      response_format: { type: "json_schema", json_schema: { name, strict: true, schema } },
+    });
+    const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    try {
+      return JSON.parse(json.choices?.[0]?.message?.content ?? "");
+    } catch {
+      return null;
+    }
+  }
   const response = await generateResponse({
     model: MODEL,
     instructions,

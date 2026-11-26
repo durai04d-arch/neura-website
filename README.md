@@ -32,3 +32,7 @@ npm run dev
 1. Import the repo in Vercel (settings come from `vercel.json`; build targets Vercel via `NITRO_PRESET=vercel`).
 2. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, plus `SUPABASE_SERVICE_ROLE_KEY` and `LOVABLE_API_KEY` for certificates, moderation and AI chat.
 3. Add the Vercel domain to the auth redirect URLs.
+
+## AI on Vercel
+
+Add `GEMINI_API_KEY` (from aistudio.google.com) in Vercel → Settings → Environment Variables, then redeploy. When set, the tutor, help bot, moderation and project review use Gemini 2.5 Flash; without it they use the Lovable AI gateway.
