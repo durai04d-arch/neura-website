@@ -11,27 +11,43 @@ import { courses, getCourse, type Course } from "@/lib/courses";
 
 const MODEL = "openai/gpt-6.1-sol";
 const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
-/** Calls Gemini's OpenAI-compatible endpoint when GEMINI_API_KEY is set (e.g. on Vercel), trying fallback models. */
-async function geminiFetch(body: Record<string, unknown>, signal?: AbortSignal): Promise<Response> {
+type GeminiMsg = { role: "user" | "assistant"; text: string };
+
+/** Calls Google's native Gemini API (x-goog-api-key works with both AIza... and AQ. keys), trying fallback models. */
+async function geminiFetch(
+  system: string,
+  messages: GeminiMsg[],
+  opts: { stream?: boolean; json?: boolean; signal?: AbortSignal } = {},
+): Promise<Response> {
   const key = (process.env["GEMINI_API_KEY"] ?? "").trim();
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
+    ...(opts.json ? { generationConfig: { responseMimeType: "application/json" } } : {}),
+  });
   let last: Error | null = null;
   for (const model of GEMINI_MODELS) {
-    const res = await fetch(GEMINI_URL, {
+    const url = `${GEMINI_BASE}/${model}:${opts.stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
+    const res = await fetch(url, {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, ...body }),
-      signal: signal ?? null,
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body,
+      signal: opts.signal ?? null,
     });
     if (res.ok) return res;
     const text = await res.text();
     console.error(`[portal-ai] gemini ${model} ${res.status}: ${text.slice(0, 500)}`);
     last = Object.assign(new Error(`Gemini ${res.status}: ${text}`), { geminiStatus: res.status });
-    // Only retry another model when the model itself is unavailable or overloaded.
-    if (![400, 404, 429, 500, 503].includes(res.status)) break;
+    if (![404, 429, 500, 503].includes(res.status)) break;
   }
   throw last ?? new Error("Gemini request failed");
+}
+
+function geminiText(json: unknown): string {
+  const parts = (json as { candidates?: { content?: { parts?: { text?: string }[] } }[] })?.candidates?.[0]?.content?.parts ?? [];
+  return parts.map((p) => p.text ?? "").join("");
 }
 
 const chatSchema = z.object({
@@ -121,16 +137,7 @@ export async function handlePortalChat(request: Request): Promise<Response> {
 
   if (process.env["GEMINI_API_KEY"]) {
     try {
-      const res = await geminiFetch(
-        {
-          stream: true,
-          messages: [
-            { role: "system", content: instructions },
-            ...messages.slice(-20).map((m) => ({ role: m.role, content: m.text })),
-          ],
-        },
-        request.signal,
-      );
+      const res = await geminiFetch(instructions, messages.slice(-20), { stream: true, signal: request.signal });
       const encoder = new TextEncoder();
       const decoder = new TextDecoder();
       const reader = res.body!.getReader();
@@ -146,9 +153,9 @@ export async function handlePortalChat(request: Request): Promise<Response> {
               buffer = lines.pop() ?? "";
               for (const line of lines) {
                 const data = line.trim().replace(/^data:\s*/, "");
-                if (!data || data === "[DONE]" || !line.trim().startsWith("data:")) continue;
+                if (!data || !line.trim().startsWith("data:")) continue;
                 try {
-                  const delta = JSON.parse(data).choices?.[0]?.delta?.content;
+                  const delta = geminiText(JSON.parse(data));
                   if (delta) controller.enqueue(encoder.encode(delta));
                 } catch {}
               }
@@ -194,13 +201,13 @@ export async function handlePortalChat(request: Request): Promise<Response> {
 /** Asks for a JSON answer that follows `schema` and returns it parsed, or null if the AI gave none. */
 async function askJson(instructions: string, input: string, name: string, schema: Record<string, unknown>): Promise<unknown> {
   if (process.env["GEMINI_API_KEY"]) {
-    const res = await geminiFetch({
-      messages: [{ role: "system", content: instructions }, { role: "user", content: input }],
-      response_format: { type: "json_schema", json_schema: { name, strict: true, schema } },
-    });
-    const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const res = await geminiFetch(
+      `${instructions}\n\nReply with only JSON matching this schema:\n${JSON.stringify(schema)}`,
+      [{ role: "user", text: input }],
+      { json: true },
+    );
     try {
-      return JSON.parse(json.choices?.[0]?.message?.content ?? "");
+      return JSON.parse(geminiText(await res.json()).replace(/^```(?:json)?\s*|\s*```$/g, ""));
     } catch {
       return null;
     }
