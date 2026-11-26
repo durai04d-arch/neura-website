@@ -28,6 +28,7 @@ import { Route as AuthenticatedPlaygroundRouteImport } from './routes/_authentic
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin/reports'
 import { Route as AuthenticatedCertificateCourseIdRouteImport } from './routes/_authenticated/certificate.$courseId'
 import { Route as AuthenticatedLearnCourseIdLessonRouteImport } from './routes/_authenticated/learn.$courseId.$lesson'
@@ -127,6 +128,11 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
   path: '/courses/$courseId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminReportsRoute =
   AuthenticatedAdminReportsRouteImport.update({
     id: '/admin/reports',
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/courses/': typeof CoursesIndexRoute
   '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
   '/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/courses': typeof CoursesIndexRoute
   '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
   '/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/courses/': typeof CoursesIndexRoute
   '/_authenticated/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/_authenticated/certificate/$courseId': typeof AuthenticatedCertificateCourseIdRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/learn/$courseId/$lesson': typeof AuthenticatedLearnCourseIdLessonRoute
   '/_authenticated/learn/$courseId/project': typeof AuthenticatedLearnCourseIdProjectRoute
 }
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/admin/reports'
     | '/certificate/$courseId'
+    | '/admin/'
     | '/learn/$courseId/$lesson'
     | '/learn/$courseId/project'
   fileRoutesByTo: FileRoutesByTo
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/courses'
     | '/admin/reports'
     | '/certificate/$courseId'
+    | '/admin'
     | '/learn/$courseId/$lesson'
     | '/learn/$courseId/project'
   id:
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/_authenticated/admin/reports'
     | '/_authenticated/certificate/$courseId'
+    | '/_authenticated/admin/'
     | '/_authenticated/learn/$courseId/$lesson'
     | '/_authenticated/learn/$courseId/project'
   fileRoutesById: FileRoutesById
@@ -456,6 +468,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesCourseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/reports': {
       id: '/_authenticated/admin/reports'
       path: '/admin/reports'
@@ -493,6 +512,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPlaygroundRoute: typeof AuthenticatedPlaygroundRoute
   AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
   AuthenticatedCertificateCourseIdRoute: typeof AuthenticatedCertificateCourseIdRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedLearnCourseIdLessonRoute: typeof AuthenticatedLearnCourseIdLessonRoute
   AuthenticatedLearnCourseIdProjectRoute: typeof AuthenticatedLearnCourseIdProjectRoute
 }
@@ -503,6 +523,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPlaygroundRoute: AuthenticatedPlaygroundRoute,
   AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,
   AuthenticatedCertificateCourseIdRoute: AuthenticatedCertificateCourseIdRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedLearnCourseIdLessonRoute: AuthenticatedLearnCourseIdLessonRoute,
   AuthenticatedLearnCourseIdProjectRoute:
     AuthenticatedLearnCourseIdProjectRoute,

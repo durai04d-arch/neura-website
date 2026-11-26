@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Code2, ExternalLink, Flag, LayoutDashboard, LifeBuoy, LogOut } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, Flag, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import neuraLogo from "@/assets/neura-logo.png.asset.json";
@@ -41,6 +41,11 @@ function PortalHeader({ name }: { name: string | undefined }) {
           <Link to="/help" activeProps={{ className: "is-active" }} aria-label="Help">
             <LifeBuoy aria-hidden="true" /> <span>Help</span>
           </Link>
+          {isAdmin && (
+            <Link to="/admin" activeProps={{ className: "is-active" }} aria-label="Admin overview">
+              <ShieldCheck aria-hidden="true" /> <span>Admin</span>
+            </Link>
+          )}
           {isAdmin && (
             <Link to="/admin/reports" activeProps={{ className: "is-active" }} aria-label="Reports">
               <Flag aria-hidden="true" /> <span>Reports</span>

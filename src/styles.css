@@ -1892,3 +1892,23 @@ a.learn-outline__row:hover { background: color-mix(in oklch, var(--site-orange) 
 }
 .learn-notes .project-requirements li { padding-left: 0; }
 .learn-notes .project-requirements li::before { content: none; }
+
+/* ---- Admin overview ---- */
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem; margin-bottom: 2.5rem; }
+.admin-stats article { padding: 1.1rem 1.25rem; border: 1px solid var(--site-line); border-radius: 1rem; background: var(--site-panel); }
+.admin-stats p { margin: 0 0 0.4rem; color: var(--site-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.admin-stats strong { font-size: 1.9rem; font-weight: 600; color: var(--site-ink); }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--site-line); border-radius: 1rem; background: var(--site-panel); }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th, .admin-table td { padding: 0.85rem 1rem; text-align: left; white-space: nowrap; }
+.admin-table thead th { color: var(--site-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--site-line); }
+.admin-table tbody tr + tr { border-top: 1px solid var(--site-line); }
+.admin-table tbody th { font-weight: 600; color: var(--site-ink); }
+.admin-access { display: flex; align-items: center; gap: 0.6rem; }
+.admin-access__badge { padding: 0.2rem 0.55rem; border-radius: 999px; background: color-mix(in oklab, var(--site-orange) 14%, transparent); color: var(--site-orange); font-size: 0.72rem; }
+.admin-note { margin-top: 1.5rem; color: var(--site-muted); font-size: 0.88rem; }
+.admin-note a { color: var(--site-orange); }
+@media (max-width: 640px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-stats strong { font-size: 1.5rem; }
+}

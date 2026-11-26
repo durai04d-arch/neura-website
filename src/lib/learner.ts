@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
+import { averageProgress } from "@/lib/admin-rules";
 import { supabase } from "@/integrations/supabase/client";
 
 export type Enrollment = { id: string; course_id: string; current_lesson: number; progress_percent: number };
@@ -135,3 +136,93 @@ export async function dismissReports(messageId: string): Promise<void> {
   const { error } = await supabase.from("message_reports").delete().eq("message_id", messageId);
   if (error) throw new Error("We couldn't clear those reports. Please try again.");
 }
+
+export type AdminLearner = {
+  id: string;
+  name: string;
+  email: string;
+  joined: string;
+  courses: number;
+  progress: number;
+  certificates: number;
+  isAdmin: boolean;
+};
+
+export type AdminCourseStat = { courseId: string; learners: number; progress: number; certificates: number };
+
+export type AdminOverview = {
+  learners: AdminLearner[];
+  courses: AdminCourseStat[];
+  totals: { learners: number; registrations: number; certificates: number };
+};
+
+/** Admin only: every learner, their registrations and issued certificates. Row rules return nothing to other accounts. */
+export const adminOverviewQueryOptions = queryOptions({
+  queryKey: ["admin-overview"],
+  queryFn: async (): Promise<AdminOverview> => {
+    const [profiles, enrollments, certificates, admins] = await Promise.all([
+      supabase.from("profiles").select("id, display_name, email, created_at").order("created_at"),
+      supabase.from("course_enrollments").select("user_id, course_id, progress_percent"),
+      supabase.from("certificates").select("user_id, course_id"),
+      supabase.from("user_roles").select("user_id").eq("role", "admin"),
+    ]);
+    if (profiles.error || enrollments.error || certificates.error || admins.error) {
+      throw new Error("We couldn't load the overview. Please refresh the page.");
+    }
+
+    const adminIds = new Set(admins.data.map((row) => row.user_id));
+    const learners = new Map<string, AdminLearner & { progressTotal: number }>();
+    for (const profile of profiles.data) {
+      learners.set(profile.id, {
+        id: profile.id,
+        name: profile.display_name?.trim() || "",
+        email: profile.email ?? "",
+        joined: profile.created_at,
+        courses: 0,
+        progress: 0,
+        progressTotal: 0,
+        certificates: 0,
+        isAdmin: adminIds.has(profile.id),
+      });
+    }
+
+    const progressByCourse = new Map<string, number[]>();
+    for (const enrollment of enrollments.data) {
+      const learner = learners.get(enrollment.user_id);
+      if (learner) {
+        learner.courses += 1;
+        learner.progressTotal += enrollment.progress_percent;
+      }
+      const list = progressByCourse.get(enrollment.course_id) ?? [];
+      list.push(enrollment.progress_percent);
+      progressByCourse.set(enrollment.course_id, list);
+    }
+
+    for (const certificate of certificates.data) {
+      const learner = learners.get(certificate.user_id);
+      if (learner) learner.certificates += 1;
+    }
+
+    return {
+      learners: [...learners.values()]
+        .map(({ progressTotal, ...learner }) => ({
+          ...learner,
+          progress: learner.courses ? Math.round(progressTotal / learner.courses) : 0,
+        }))
+        .sort((a, b) => b.joined.localeCompare(a.joined)),
+      courses: [...progressByCourse.entries()]
+        .map(([courseId, progresses]) => ({
+          courseId,
+          learners: progresses.length,
+          progress: averageProgress(progresses),
+          certificates: certificates.data.filter((certificate) => certificate.course_id === courseId).length,
+        }))
+        .sort((a, b) => b.learners - a.learners),
+      totals: {
+        learners: learners.size,
+        registrations: enrollments.data.length,
+        certificates: certificates.data.length,
+      },
+    };
+  },
+});
