@@ -38,3 +38,4 @@ use the editor.
 - Keep course content (lessons, YouTube video ids, notes, quizzes, practice tasks) in typed files under `src/lib/courses`, one file per course; the database stores only learner accounts, enrolments and progress, which keeps it small and content editable without admin tooling.
 - Keep progress rules (unlocking, quiz pass, percentage) as pure functions in `src/lib/courses/progress.ts` and student UI in `src/components/learn`; rules stay testable and apart from the public brand pages.
 - Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.
+- Wrap every student page in `LearnFrame`: it shows the portal bar (no public navigation or footer) to signed-in learners and the public site frame to visitors, so the portal stays separate from the website in one place.

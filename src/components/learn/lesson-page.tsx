@@ -35,7 +35,7 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
   const done = lessonNumber <= completed;
 
   return (
-    <LearnFrame>
+    <LearnFrame portal>
       <div className="learn-player">
         <div className="site-container learn-player__grid">
           <div className="learn-player__main">
