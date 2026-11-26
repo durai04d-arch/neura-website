@@ -28,6 +28,7 @@ type RoutePath =
   | "/courses";
 
 const navigation: { label: string; to: RoutePath }[] = [
+  { label: "Home", to: "/" },
   { label: "Platform", to: "/platform" },
   { label: "Solutions", to: "/solutions" },
   { label: "Programs", to: "/programs" },
@@ -75,7 +76,6 @@ export function SiteHeader() {
               <Menu aria-hidden="true" />
             </summary>
             <nav className="site-mobile-menu__panel" aria-label="Mobile navigation">
-              <Link to="/" className="site-mobile-menu__link">Home</Link>
               {navigation.map((item) => (
                 <Link key={item.to} to={item.to} className="site-mobile-menu__link">
                   {item.label}

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PublicHome } from "@/components/site/site-frame";
+import { PlatformExperience } from "@/components/site/platform-experience";
+import { SiteHeader } from "@/components/site/site-frame";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,5 +22,14 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PublicHome,
+  component: HomePage,
 });
+
+function HomePage() {
+  return (
+    <div className="site-shell">
+      <SiteHeader />
+      <PlatformExperience />
+    </div>
+  );
+}
