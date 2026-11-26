@@ -1,34 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1795671444936,
-      "tag": "0000_create_learner_profile_on_signup",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1795672749592,
-      "tag": "0001_lesson_chat_reports_certificates",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1795672868054,
-      "tag": "0002_admin_review_of_reports",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1795673215642,
-      "tag": "0003_admin_invites",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }

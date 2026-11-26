@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "588681cf-f8f3-4b41-980a-f2d83435f9c8",
-  "project_id": "518e61a7-3657-44f8-b6c5-df8d08525cd9",
-  "url": "/__l5e/assets-v1/588681cf-f8f3-4b41-980a-f2d83435f9c8/neura-iot-prototyping-a.jpg",
-  "r2_key": "a/v1/518e61a7-3657-44f8-b6c5-df8d08525cd9/588681cf-f8f3-4b41-980a-f2d83435f9c8/neura-iot-prototyping-a.jpg",
-  "original_filename": "neura-iot-prototyping-a.jpg",
-  "size": 74230,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-26T07:03:14Z"
+  "created_at": "2026-11-26T07:03:14Z",
+  "original_filename": "neura-iot-prototyping-a.jpg",
+  "project_id": "546e089f-b400-4c05-8ffd-ba2e2c59cdfd",
+  "r2_key": "a/v1/546e089f-b400-4c05-8ffd-ba2e2c59cdfd/588681cf-f8f3-4b41-980a-f2d83435f9c8/neura-iot-prototyping-a.jpg",
+  "size": 74230,
+  "url": "/__l5e/assets-v1/588681cf-f8f3-4b41-980a-f2d83435f9c8/neura-iot-prototyping-a.jpg",
+  "version": 1
 }
