@@ -27,3 +27,8 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Deploying to Vercel
+1. Import the repo in Vercel (settings come from `vercel.json`; build targets Vercel via `NITRO_PRESET=vercel`).
+2. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, plus `SUPABASE_SERVICE_ROLE_KEY` and `LOVABLE_API_KEY` for certificates, moderation and AI chat.
+3. Add the Vercel domain to the auth redirect URLs.
