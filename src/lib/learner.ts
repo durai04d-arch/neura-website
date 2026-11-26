@@ -9,9 +9,14 @@ export const sessionQueryOptions = queryOptions({
   queryKey: ["session"],
   queryFn: async () => {
     const { data } = await supabase.auth.getSession();
-    const user = data.session?.user;
+    if (!data.session) return null;
+    // Some stored sessions carry only tokens; ask the backend for the account then.
+    const user = data.session.user ?? (await supabase.auth.getUser()).data.user;
     if (!user) return null;
-    const name = typeof user.user_metadata["full_name"] === "string" ? user.user_metadata["full_name"] : undefined;
+    // Accounts created without a name have no metadata at all.
+    const metadata = user.user_metadata as Record<string, unknown> | null;
+    const fullName = metadata?.["full_name"];
+    const name = typeof fullName === "string" && fullName.trim() ? fullName : undefined;
     return { id: user.id, email: user.email ?? "", name: name ?? user.email?.split("@")[0] ?? "Learner" };
   },
   staleTime: Infinity,
