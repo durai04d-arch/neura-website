@@ -10,3 +10,4 @@
 - [ ] Build AI tutoring, private conversation history, verified-answer reuse and quota safeguards.
 - [ ] Build administrator tools and secure role-based management.
 - [ ] Add remaining learning and administration routes, then verify the complete set and key flows.
+- [ ] Match the Platform page to the supplied reference and animate sections on scroll.
