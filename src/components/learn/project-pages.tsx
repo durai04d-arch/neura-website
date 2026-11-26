@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Award, CheckCircle2, Circle, Lock, Printer, XCir
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import { CodeWorkbench, languageLabels } from "@/components/learn/code-workbench";
 import { LearnFrame } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
@@ -167,7 +167,7 @@ export function CertificatePage({ course }: { course: Course }) {
           <Button onClick={() => window.print()}><Printer aria-hidden="true" /> Print or save as PDF</Button>
         </div>
         <article className="certificate" aria-label={`Certificate for ${course.title}`}>
-          <img src={neuraLogo.url} alt="NEURA" />
+          <img src={neuraLogo} alt="NEURA" />
           <p className="certificate__kicker">Certificate of completion</p>
           <p className="certificate__line">This certifies that</p>
           <h1>{learner?.name ?? "Learner"}</h1>

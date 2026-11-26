@@ -18,9 +18,9 @@ import deviceProject from "@/assets/platform-device-project.jpg";
 import prototypeProject from "@/assets/platform-prototype-project.jpg";
 import accessibleProject from "@/assets/project-accessible.jpg";
 import researchHero from "@/assets/research-hero.jpg";
-import prototypingA from "@/assets/neura-iot-prototyping-a.jpg.asset.json";
-import prototypingB from "@/assets/neura-iot-prototyping-b.jpg.asset.json";
-import labTraining from "@/assets/neura-lab-training.jpg.asset.json";
+import prototypingA from "@/assets/neura-iot-prototyping-a.jpg";
+import prototypingB from "@/assets/neura-iot-prototyping-b.jpg";
+import labTraining from "@/assets/neura-lab-training.jpg";
 import { platformCollaborators } from "@/lib/platform-content";
 import { courseCatalogue } from "@/lib/site-content";
 
@@ -211,9 +211,9 @@ export const showcasePages = {
       {
         kind: "media", tone: "light", columns: 3, to: "/programs", kicker: "04 / Inside the lab", title: ["Students at work,", "hands on hardware."],
         items: [
-          { image: labTraining.url, alt: "Students at workstations during an AI and ML training session", title: "AI & ML lab training", description: "Guided sessions at the Centre of Excellence workstations." },
-          { image: prototypingA.url, alt: "Students building an Arduino circuit with a display", title: "Arduino prototyping", description: "Low-cost smart home and automation builds on Arduino UNO." },
-          { image: prototypingB.url, alt: "Students wiring a sensor circuit on a breadboard", title: "IoT sensor workshops", description: "“From Zero to IoT Hero” sessions with ESP8266 boards and sensors." },
+          { image: labTraining, alt: "Students at workstations during an AI and ML training session", title: "AI & ML lab training", description: "Guided sessions at the Centre of Excellence workstations." },
+          { image: prototypingA, alt: "Students building an Arduino circuit with a display", title: "Arduino prototyping", description: "Low-cost smart home and automation builds on Arduino UNO." },
+          { image: prototypingB, alt: "Students wiring a sensor circuit on a breadboard", title: "IoT sensor workshops", description: "“From Zero to IoT Hero” sessions with ESP8266 boards and sensors." },
         ],
       },
     ],

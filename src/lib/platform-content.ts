@@ -11,20 +11,20 @@ import {
   Users,
 } from "lucide-react";
 
-import facultyPhoto from "@/assets/neura-faculty-marthandan.jpg.asset.json";
-import inaugurationAddress from "@/assets/neura-inauguration-address.jpg.asset.json";
-import inaugurationLamp from "@/assets/neura-inauguration-lamp.jpg.asset.json";
-import hrVisit from "@/assets/neura-industry-hr-visit.jpg.asset.json";
-import prototypingA from "@/assets/neura-iot-prototyping-a.jpg.asset.json";
-import prototypingB from "@/assets/neura-iot-prototyping-b.jpg.asset.json";
-import jetsonWorkshop from "@/assets/neura-jetson-workshop.jpg.asset.json";
-import labTraining from "@/assets/neura-lab-training.jpg.asset.json";
+import facultyPhoto from "@/assets/neura-faculty-marthandan.jpg";
+import inaugurationAddress from "@/assets/neura-inauguration-address.jpg";
+import inaugurationLamp from "@/assets/neura-inauguration-lamp.jpg";
+import hrVisit from "@/assets/neura-industry-hr-visit.jpg";
+import prototypingA from "@/assets/neura-iot-prototyping-a.jpg";
+import prototypingB from "@/assets/neura-iot-prototyping-b.jpg";
+import jetsonWorkshop from "@/assets/neura-jetson-workshop.jpg";
+import labTraining from "@/assets/neura-lab-training.jpg";
 import type { SitePageDefinition } from "@/lib/site-content";
 
-export const platformInnovationImage = prototypingA.url;
+export const platformInnovationImage = prototypingA;
 
 export const platformLeadership = {
-  photo: facultyPhoto.url,
+  photo: facultyPhoto,
   name: "Mr. T. Marthandan",
   role: "Faculty In-charge / Manager, AP/ECE",
   vision:
@@ -84,48 +84,48 @@ export const platformActivities = [
     year: "2022–23",
     description:
       "Centre of Excellence inaugurated on 17.02.2022 by Mr. Suresh Kumar G, Founder & CEO of Pepul; AI, ML and IoT product development internships.",
-    image: inaugurationLamp.url,
+    image: inaugurationLamp,
     alt: "Mr. Suresh Kumar G lighting the lamp at the NeuraAI Centre of Excellence inauguration",
   },
   {
     year: "2023–24",
     description:
       "Industry-sponsored faculty development on AI and ML, a Generative AI workshop on AI agents, and a visit by 10+ industry HR leaders.",
-    image: hrVisit.url,
+    image: hrVisit,
     alt: "Industry HR leaders visiting the NeuraAI lab",
   },
   {
     year: "2024–25",
     description: "Value-added course on AI-IoT deployment with NVIDIA Jetson Nano boards; IoT sensor and device prototyping.",
-    image: jetsonWorkshop.url,
+    image: jetsonWorkshop,
     alt: "Students in a classroom session on NVIDIA Jetson Nano",
   },
   {
     year: "2025–26",
     description:
       "Low-cost Arduino UNO smart home and agricultural automation, “From Zero to IoT Hero” ESP8266 workshops and SpringFest rapid prototyping.",
-    image: prototypingB.url,
+    image: prototypingB,
     alt: "Students wiring a sensor circuit on a breadboard",
   },
 ];
 
 export const platformProjects = [
   {
-    image: labTraining.url,
+    image: labTraining,
     alt: "Students at workstations during an AI and ML training session in the NeuraAI lab",
     label: "AI & ML lab training",
     number: "01",
     className: "platform-gallery__item--feature",
   },
   {
-    image: inaugurationAddress.url,
+    image: inaugurationAddress,
     alt: "Guests and faculty at the opening address of the NeuraAI Centre of Excellence",
     label: "Centre inauguration",
     number: "02",
     className: "platform-gallery__item--prototype",
   },
   {
-    image: prototypingA.url,
+    image: prototypingA,
     alt: "Students building an Arduino circuit with a display",
     label: "IoT prototyping",
     number: "03",

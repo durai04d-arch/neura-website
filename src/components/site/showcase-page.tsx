@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Cpu, Send, Sparkles } from "lucide-react";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import platformHeroImage from "@/assets/platform-hero.jpg";
 import { SectionNav } from "@/components/site/section-nav";
 import { SiteHeader } from "@/components/site/site-frame";
@@ -328,7 +328,7 @@ export function ShowcasePage({ page }: { page: ShowcasePageDefinition }) {
         <footer className="platform-footer">
           <div className="platform-container platform-footer__inner">
             <Link to="/" className="platform-footer__brand" aria-label="NEURA home">
-              <img src={neuraLogo.url} alt="NEURA — Startup for AI" />
+              <img src={neuraLogo} alt="NEURA — Startup for AI" />
             </Link>
             <nav className="platform-footer__links" aria-label="NEURA pages">
               {platformFooterLinks.map(({ label, to }) => <Link key={label} to={to}>{label}</Link>)}

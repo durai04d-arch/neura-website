@@ -3,7 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { BookOpen, Code2, ExternalLink, Flag, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import { SiteFooter, SiteHeader } from "@/components/site/site-frame";
 import { supabase } from "@/integrations/supabase/client";
 import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
@@ -25,7 +25,7 @@ function PortalHeader({ name }: { name: string | undefined }) {
     <header className="portal-header">
       <div className="site-container portal-header__inner">
         <Link to="/dashboard" className="portal-header__brand" aria-label="My learning home">
-          <img src={neuraLogo.url} alt="NEURA" />
+          <img src={neuraLogo} alt="NEURA" />
           <span>Learning Portal</span>
         </Link>
         <nav className="portal-header__nav" aria-label="Learning portal">

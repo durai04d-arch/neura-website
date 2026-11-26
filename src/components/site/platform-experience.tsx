@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Cpu } from "lucide-react";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import platformHeroImage from "@/assets/platform-hero.jpg";
 import { SectionNav } from "@/components/site/section-nav";
 import { Button } from "@/components/ui/button";
@@ -299,7 +299,7 @@ export function PlatformExperience() {
       <footer className="platform-footer">
         <div className="platform-container platform-footer__inner">
           <Link to="/" className="platform-footer__brand" aria-label="NEURA home">
-            <img src={neuraLogo.url} alt="NEURA — Startup for AI" />
+            <img src={neuraLogo} alt="NEURA — Startup for AI" />
           </Link>
           <nav className="platform-footer__links" aria-label="NEURA pages">
             {platformFooterLinks.map(({ label, to }) => (

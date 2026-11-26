@@ -10,7 +10,7 @@ import {
   Orbit,
 } from "lucide-react";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import { Button } from "@/components/ui/button";
 import { sessionQueryOptions } from "@/lib/learner";
 import { sitePages, type SitePageDefinition } from "@/lib/site-content";
@@ -72,7 +72,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-container site-header__inner">
         <Link to="/" className="site-brand" aria-label="NEURA home">
-          <img className="site-brand__logo" src={neuraLogo.url} alt="NEURA — Startup for AI" />
+          <img className="site-brand__logo" src={neuraLogo} alt="NEURA — Startup for AI" />
         </Link>
         <nav className="site-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -113,7 +113,7 @@ export function SiteFooter() {
         <div className="site-footer__main">
           <div className="site-footer__brand-block">
             <Link to="/" className="site-brand" aria-label="NEURA home">
-              <img className="site-brand__logo site-brand__logo--footer" src={neuraLogo.url} alt="NEURA — Startup for AI" />
+              <img className="site-brand__logo site-brand__logo--footer" src={neuraLogo} alt="NEURA — Startup for AI" />
             </Link>
             <p>Everything you need to turn curiosity into capability.</p>
           </div>

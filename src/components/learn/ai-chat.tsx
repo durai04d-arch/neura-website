@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import neuraLogo from "@/assets/neura-logo.png.asset.json";
+import neuraLogo from "@/assets/neura-logo.webp";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
 import { PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea } from "@/components/ai-elements/prompt-input";
@@ -93,7 +93,7 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
   return (
     <div className="ai-chat">
       <div className="ai-chat__head">
-        <img src={neuraLogo.url} alt="" />
+        <img src={neuraLogo} alt="" />
         <div>
           <strong>{title}</strong>
           <span>Private · saved only in this browser</span>
