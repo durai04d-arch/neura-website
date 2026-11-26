@@ -2108,3 +2108,16 @@ a.learn-outline__row:hover { background: color-mix(in oklch, var(--site-orange) 
 .bt-avatar { width: 3rem; height: 3rem; flex: none; border-radius: 999px; display: grid; place-items: center; background: var(--accent); color: var(--site-orange); font-weight: 800; }
 .bt-cta { padding: 4rem 0; background: var(--site-orange); color: var(--primary-foreground); }
 .bt-cta .bt-btn--solid { background: var(--secondary); border-color: var(--secondary); color: var(--secondary-foreground); }
+
+/* Opening animation */
+.intro-splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; background: var(--background); transition: opacity .7s ease, filter .7s ease; }
+.intro-splash.is-leaving { opacity: 0; filter: blur(8px); pointer-events: none; }
+.intro-glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--primary) 35%, transparent), color-mix(in oklab, var(--accent) 18%, transparent) 40%, transparent 70%); filter: blur(40px); animation: intro-breathe 2.4s ease-in-out infinite; }
+.intro-wave { position: absolute; left: 10%; right: 10%; top: 62%; height: 60px; }
+.intro-wave span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); animation: intro-wave 1.6s ease-in-out infinite; opacity: .8; }
+.intro-word { position: relative; font-size: clamp(3rem, 12vw, 7rem); font-weight: 600; letter-spacing: -.04em; color: var(--foreground); text-shadow: 0 0 40px color-mix(in oklab, var(--primary) 50%, transparent); display: flex; align-items: center; }
+.intro-cursor { display: inline-block; width: .08em; height: .9em; margin-left: .08em; border-radius: 4px; background: var(--primary); animation: intro-pulse .8s ease-in-out infinite; }
+@keyframes intro-breathe { 50% { transform: scale(1.12); opacity: .75; } }
+@keyframes intro-wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-28px); } }
+@keyframes intro-pulse { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .intro-glow, .intro-wave span, .intro-cursor { animation: none; } }
