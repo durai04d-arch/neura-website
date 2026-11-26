@@ -1,13 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1795550416264,
-      "tag": "0000_learner_accounts_and_progress",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
