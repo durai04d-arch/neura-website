@@ -43,6 +43,9 @@ use the editor.
 - Keep admin screens in `src/components/admin` under `/_authenticated/admin`, and let database row rules based on `has_role` decide what an admin may read or remove; the UI check is only for display.
 - Keep progress rules (unlocking, quiz pass, percentage) as pure functions in `src/lib/courses/progress.ts` and student UI in `src/components/learn`; rules stay testable and apart from the public brand pages.
 - Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.
+- Explicitly filter student enrolments and certificates by the signed-in user; admin-wide RLS access must not mix other learners into personal pages.
+- Derive student pass-status grades from completed lessons and issued certificates, not fabricated numeric marks; the current records do not retain failed attempts.
+- Select Gemini text models from the authenticated native model catalog on each AI request; advertised models prevent stale hardcoded names and stateless hosting needs no global cache.
 - Wrap every student page in `LearnFrame`: it shows the portal bar (no public navigation or footer) to signed-in learners and the public site frame to visitors, so the portal stays separate from the website in one place.
 - Vercel builds use vercel.json with NITRO_PRESET=vercel; Lovable hosting ignores it, so both targets work from one config.
 - Flavor-specific layouts live in src/components/site/flavor-homes.tsx and are chosen by useFlavor() in the route; the NEURA flavor keeps the original components so each design stays independent.

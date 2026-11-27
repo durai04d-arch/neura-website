@@ -26,10 +26,14 @@ export const sessionQueryOptions = queryOptions({
 export const enrollmentsQueryOptions = queryOptions({
   queryKey: ["enrollments"],
   queryFn: async (): Promise<Enrollment[]> => {
+    const { data: auth, error: authError } = await supabase.auth.getUser();
+    if (authError || !auth.user) throw new Error("Please sign in to view your courses.");
     const { data, error } = await supabase
       .from("course_enrollments")
       .select("id, course_id, current_lesson, progress_percent")
-      .order("enrolled_at");
+      .eq("user_id", auth.user.id)
+      .order("enrolled_at")
+      .limit(100);
     if (error) throw new Error("We couldn't load your courses. Please try again.");
     return data;
   },
@@ -94,7 +98,10 @@ export type Certificate = { id: string; course_id: string; issued_at: string };
 export const certificatesQueryOptions = queryOptions({
   queryKey: ["certificates"],
   queryFn: async (): Promise<Certificate[]> => {
-    const { data, error } = await supabase.from("certificates").select("id, course_id, issued_at");
+    const { data: auth, error: authError } = await supabase.auth.getUser();
+    if (authError || !auth.user) throw new Error("Please sign in to view your results.");
+    const { data, error } = await supabase.from("certificates").select("id, course_id, issued_at")
+      .eq("user_id", auth.user.id).order("issued_at", { ascending: false }).limit(100);
     if (error) throw new Error("We couldn't load your certificates. Please try again.");
     return data;
   },

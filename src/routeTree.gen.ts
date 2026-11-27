@@ -23,6 +23,7 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedGradesRouteImport } from './routes/_authenticated/grades'
 import { Route as AuthenticatedHelpRouteImport } from './routes/_authenticated/help'
 import { Route as AuthenticatedPlaygroundRouteImport } from './routes/_authenticated/playground'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -103,6 +104,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGradesRoute = AuthenticatedGradesRouteImport.update({
+  id: '/grades',
+  path: '/grades',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHelpRoute = AuthenticatedHelpRouteImport.update({
   id: '/help',
   path: '/help',
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/grades': typeof AuthenticatedGradesRoute
   '/help': typeof AuthenticatedHelpRoute
   '/playground': typeof AuthenticatedPlaygroundRoute
   '/api/chat': typeof ApiChatRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/grades': typeof AuthenticatedGradesRoute
   '/help': typeof AuthenticatedHelpRoute
   '/playground': typeof AuthenticatedPlaygroundRoute
   '/api/chat': typeof ApiChatRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/solutions': typeof SolutionsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/grades': typeof AuthenticatedGradesRoute
   '/_authenticated/help': typeof AuthenticatedHelpRoute
   '/_authenticated/playground': typeof AuthenticatedPlaygroundRoute
   '/api/chat': typeof ApiChatRoute
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/dashboard'
+    | '/grades'
     | '/help'
     | '/playground'
     | '/api/chat'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/dashboard'
+    | '/grades'
     | '/help'
     | '/playground'
     | '/api/chat'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/solutions'
     | '/_authenticated/dashboard'
+    | '/_authenticated/grades'
     | '/_authenticated/help'
     | '/_authenticated/playground'
     | '/api/chat'
@@ -433,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grades': {
+      id: '/_authenticated/grades'
+      path: '/grades'
+      fullPath: '/grades'
+      preLoaderRoute: typeof AuthenticatedGradesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/help': {
       id: '/_authenticated/help'
       path: '/help'
@@ -508,6 +527,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedGradesRoute: typeof AuthenticatedGradesRoute
   AuthenticatedHelpRoute: typeof AuthenticatedHelpRoute
   AuthenticatedPlaygroundRoute: typeof AuthenticatedPlaygroundRoute
   AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
@@ -519,6 +539,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedGradesRoute: AuthenticatedGradesRoute,
   AuthenticatedHelpRoute: AuthenticatedHelpRoute,
   AuthenticatedPlaygroundRoute: AuthenticatedPlaygroundRoute,
   AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,

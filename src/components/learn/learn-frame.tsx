@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Code2, ExternalLink, Flag, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, Flag, GraduationCap, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import neuraLogo from "@/assets/neura-logo.webp";
 import { SiteFooter, SiteHeader } from "@/components/site/site-frame";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
 
@@ -35,6 +36,9 @@ function PortalHeader({ name }: { name: string | undefined }) {
           <Link to="/courses" activeProps={{ className: "is-active" }}>
             <BookOpen aria-hidden="true" /> <span>Courses</span>
           </Link>
+          <Link to="/grades" activeProps={{ className: "is-active" }}>
+            <GraduationCap aria-hidden="true" /> <span>My grades</span>
+          </Link>
           <Link to="/playground" activeProps={{ className: "is-active" }} aria-label="Playground">
             <Code2 aria-hidden="true" /> <span>Playground</span>
           </Link>
@@ -57,9 +61,9 @@ function PortalHeader({ name }: { name: string | undefined }) {
           <Link to="/" className="portal-header__site" aria-label="Back to website">
             <ExternalLink aria-hidden="true" /> <span>Back to website</span>
           </Link>
-          <button type="button" className="portal-header__signout" aria-label="Sign out" onClick={signOut}>
+          <Button type="button" variant="ghost" className="portal-header__signout" aria-label="Sign out" onClick={signOut}>
             <LogOut aria-hidden="true" /> <span>Sign out</span>
-          </button>
+          </Button>
         </div>
       </div>
     </header>

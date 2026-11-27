@@ -41,6 +41,7 @@ export function DashboardPage() {
             <h1 className="site-display">Welcome back{learner ? `, ${learner.name}` : ""}.</h1>
             <p className="learn-band__lead">{mine.length ? "Pick up where you left off." : "You haven't enrolled in a course yet — choose one below to begin."}</p>
           </div>
+          <Button asChild variant="outline"><Link to="/grades">My grades <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </section>
 

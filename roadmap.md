@@ -1,5 +1,8 @@
 # NEURA LMS roadmap
 
+- [x] Discover available Gemini text models instead of relying on retired model names (live Vercel key remains outside this workspace).
+- [x] Add student grades and scope student courses/results to the signed-in learner; verify without admin access.
+
 - [x] Establish NEURA design tokens, logo/favicon, public website shell and page content.
 - [x] Build the public homepage, public information pages and initial five-course catalogue preview.
 - [x] Use Lovable Cloud only within its included free allowance; pause Cloud-dependent features if it runs out.

@@ -8,9 +8,9 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { courses, getCourse, type Course } from "@/lib/courses";
+import { selectGeminiModels, type GeminiCatalogModel } from "@/lib/gemini-models";
 
 const MODEL = "openai/gpt-6.1-sol";
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 type GeminiMsg = { role: "user" | "assistant"; text: string };
@@ -22,13 +22,31 @@ async function geminiFetch(
   opts: { stream?: boolean; json?: boolean; signal?: AbortSignal } = {},
 ): Promise<Response> {
   const key = (process.env["GEMINI_API_KEY"] ?? "").trim();
+  const catalog: GeminiCatalogModel[] = [];
+  let pageToken = "";
+  do {
+    const url = new URL(GEMINI_BASE);
+    url.searchParams.set("pageSize", "1000");
+    if (pageToken) url.searchParams.set("pageToken", pageToken);
+    const response = await fetch(url, { headers: { "x-goog-api-key": key }, signal: opts.signal ?? null });
+    if (!response.ok) {
+      // Never log the provider's raw response: it can include credential details.
+      console.error(`[portal-ai] gemini catalog ${response.status}`);
+      throw Object.assign(new Error("Gemini model catalog unavailable"), { geminiStatus: response.status });
+    }
+    const page = await response.json() as { models?: GeminiCatalogModel[]; nextPageToken?: string };
+    catalog.push(...(page.models ?? []));
+    pageToken = page.nextPageToken ?? "";
+  } while (pageToken);
+  const models = selectGeminiModels(catalog);
+  if (!models.length) throw new Error("No available Gemini text generation models");
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: system }] },
     contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
     ...(opts.json ? { generationConfig: { responseMimeType: "application/json" } } : {}),
   });
   let last: Error | null = null;
-  for (const model of GEMINI_MODELS) {
+  for (const model of models.slice(0, 5)) {
     const url = `${GEMINI_BASE}/${model}:${opts.stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
     const res = await fetch(url, {
       method: "POST",
@@ -37,9 +55,9 @@ async function geminiFetch(
       signal: opts.signal ?? null,
     });
     if (res.ok) return res;
-    const text = await res.text();
-    console.error(`[portal-ai] gemini ${model} ${res.status}: ${text.slice(0, 500)}`);
-    last = Object.assign(new Error(`Gemini ${res.status}: ${text}`), { geminiStatus: res.status });
+    await res.body?.cancel();
+    console.error(`[portal-ai] gemini ${model} ${res.status}`);
+    last = Object.assign(new Error(`Gemini request failed (${res.status})`), { geminiStatus: res.status });
     if (![404, 429, 500, 503].includes(res.status)) break;
   }
   throw last ?? new Error("Gemini request failed");
@@ -140,7 +158,8 @@ export async function handlePortalChat(request: Request): Promise<Response> {
       const res = await geminiFetch(instructions, messages.slice(-20), { stream: true, signal: request.signal });
       const encoder = new TextEncoder();
       const decoder = new TextDecoder();
-      const reader = res.body!.getReader();
+      if (!res.body) throw new Error("Gemini returned an empty reply");
+      const reader = res.body.getReader();
       const body = new ReadableStream<Uint8Array>({
         async start(controller) {
           let buffer = "";
