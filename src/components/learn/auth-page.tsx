@@ -6,9 +6,9 @@ import { LearnFrame } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionQueryOptions } from "@/lib/learner";
+import { sendPasswordReset } from "@/lib/password-recovery";
 
 /** Only same-site paths are followed after sign-in. */
 function safePath(path: string | undefined): string {
@@ -18,7 +18,7 @@ function safePath(path: string | undefined): string {
 export function AuthPage({ redirect }: { redirect: string | undefined }) {
   const router = useRouter();
   const { data: learner } = useQuery(sessionQueryOptions);
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,25 +35,27 @@ export function AuthPage({ redirect }: { redirect: string | undefined }) {
     setBusy(true);
     setError(null);
     setNotice(null);
-    if (mode === "signin") {
-      const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
-      if (failure) setError("That email and password don't match. Please try again.");
-    } else {
-      const { data, error: failure } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name.trim() } },
-      });
-      if (failure) setError(failure.message);
-      else if (!data.session) setNotice("Almost there — open the link we emailed you to confirm your account.");
+    try {
+      if (mode === "forgot") {
+        await sendPasswordReset(email, window.location.origin);
+        setNotice("If an account exists for this email, you'll receive a password reset link. Check your inbox and spam folder.");
+      } else if (mode === "signin") {
+        const { error: failure } = await supabase.auth.signInWithPassword({ email, password });
+        if (failure) setError("That email and password don't match. Please try again.");
+      } else {
+        const { data, error: failure } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name.trim() } },
+        });
+        if (failure) setError(failure.message);
+        else if (!data.session) setNotice("Almost there — open the link we emailed you to confirm your account.");
+      }
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Please try again.");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
-  }
-
-  async function social(provider: "google" | "lovable") {
-    setError(null);
-    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
-    if (result.error) setError("We couldn't sign you in. Please try again.");
   }
 
   return (
@@ -61,14 +63,8 @@ export function AuthPage({ redirect }: { redirect: string | undefined }) {
       <section className="learn-auth">
         <div className="learn-auth__card">
           <p className="site-kicker"><span /> STUDENT PORTAL</p>
-          <h1 className="site-display">{mode === "signin" ? "Welcome back." : "Create your account."}</h1>
-          <p className="learn-auth__lead">Enrol in courses and pick up exactly where you left off.</p>
-
-          <div className="learn-auth__social">
-            <Button type="button" variant="outline" onClick={() => social("google")}>Continue with Google</Button>
-            <Button type="button" variant="outline" onClick={() => social("lovable")}>Continue with Lovable</Button>
-          </div>
-          <p className="learn-auth__divider"><span>or use email</span></p>
+          <h1 className="site-display">{mode === "forgot" ? "Forgot password?" : mode === "signin" ? "Welcome back." : "Create your account."}</h1>
+          <p className="learn-auth__lead">{mode === "forgot" ? "Enter your account email to receive a password reset link." : "Enrol in courses and pick up exactly where you left off."}</p>
 
           <form onSubmit={submit} className="learn-auth__form">
             {mode === "signup" && (
@@ -81,20 +77,21 @@ export function AuthPage({ redirect }: { redirect: string | undefined }) {
               <Label htmlFor="auth-email">Email</Label>
               <Input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
             </div>
-            <div>
+            {mode !== "forgot" && <div>
               <Label htmlFor="auth-password">Password</Label>
               <Input id="auth-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "signin" ? "current-password" : "new-password"} required minLength={8} />
-            </div>
+            </div>}
+            {mode === "signin" && <Button type="button" variant="link" className="justify-self-start px-0" disabled={busy} onClick={() => { setMode("forgot"); setError(null); setNotice(null); }}>Forgot password?</Button>}
             {error && <p className="learn-auth__error" role="alert">{error}</p>}
             {notice && <p className="learn-auth__notice" role="status">{notice}</p>}
-            <Button type="submit" size="lg" disabled={busy}>{busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}</Button>
+            <Button type="submit" size="lg" disabled={busy}>{busy ? "Please wait…" : mode === "forgot" ? "Send reset link" : mode === "signin" ? "Sign in" : "Create account"}</Button>
           </form>
 
           <p className="learn-auth__switch">
-            {mode === "signin" ? "New to NEURA?" : "Already have an account?"}{" "}
-            <button type="button" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(null); setNotice(null); }}>
-              {mode === "signin" ? "Create an account" : "Sign in"}
-            </button>
+            {mode === "signin" ? "New to NEURA?" : mode === "signup" ? "Already have an account?" : "Remember your password?"}{" "}
+            <Button variant="link" type="button" disabled={busy} onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(null); setNotice(null); }}>
+              {mode === "signin" ? "Create an account" : "Back to sign in"}
+            </Button>
           </p>
         </div>
       </section>

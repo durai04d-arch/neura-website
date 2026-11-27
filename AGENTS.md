@@ -43,6 +43,7 @@ use the editor.
 - Keep admin screens in `src/components/admin` under `/_authenticated/admin`, and let database row rules based on `has_role` decide what an admin may read or remove; the UI check is only for display.
 - Keep progress rules (unlocking, quiz pass, percentage) as pure functions in `src/lib/courses/progress.ts` and student UI in `src/components/learn`; rules stay testable and apart from the public brand pages.
 - Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.
+- Handle password recovery in the single root auth listener and public reset route; only an Auth-confirmed recovery event enables password updates, and recovery never asks for the old password.
 - Explicitly filter student enrolments and certificates by the signed-in user; admin-wide RLS access must not mix other learners into personal pages.
 - Derive student pass-status grades from completed lessons and issued certificates, not fabricated numeric marks; the current records do not retain failed attempts.
 - Select Gemini text models from the authenticated native model catalog on each AI request; advertised models prevent stale hardcoded names and stateless hosting needs no global cache.

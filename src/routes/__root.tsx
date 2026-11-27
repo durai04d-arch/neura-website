@@ -130,8 +130,17 @@ function RootComponent() {
   // The one place that reacts to sign-in and sign-out; pages read the session from the query cache.
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        queryClient.setQueryData(["password-recovery"], true);
+        void queryClient.invalidateQueries({ queryKey: ["session"] });
+        void router.navigate({ to: "/reset-password", replace: true });
+        return;
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      if (event === "SIGNED_OUT") queryClient.setQueryData(["session"], null);
+      if (event === "SIGNED_OUT") {
+        queryClient.setQueryData(["session"], null);
+        queryClient.setQueryData(["password-recovery"], false);
+      }
       else void queryClient.invalidateQueries();
       void router.invalidate();
     });

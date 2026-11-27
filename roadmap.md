@@ -1,5 +1,7 @@
 # NEURA LMS roadmap
 
+- [ ] Keep student sign-in email/password only and add email password recovery with a public reset page.
+
 - [x] Discover available Gemini text models instead of relying on retired model names (live Vercel key remains outside this workspace).
 - [x] Add student grades and scope student courses/results to the signed-in learner; verify without admin access.
 
