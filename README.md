@@ -30,9 +30,16 @@ npm run dev
 
 ## Deploying to Vercel
 1. Import the repo in Vercel (settings come from `vercel.json`; build targets Vercel via `NITRO_PRESET=vercel`).
-2. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, plus `SUPABASE_SERVICE_ROLE_KEY` and `LOVABLE_API_KEY` for certificates, moderation and AI chat.
+2. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, plus `SUPABASE_SERVICE_ROLE_KEY` for privileged writes and `GEMINI_API_KEY` for AI chat, moderation and project review. Keep private keys server-side.
 3. Add the Vercel domain to the auth redirect URLs.
 
 ## AI on Vercel
 
-Add `GEMINI_API_KEY` (from aistudio.google.com) in Vercel → Settings → Environment Variables, then redeploy. When set, the tutor, help bot, moderation and project review use Gemini 2.5 Flash; without it they use the Lovable AI gateway.
+Add `GEMINI_API_KEY` (from aistudio.google.com) in Vercel → Settings → Environment Variables, then redeploy. When set, the tutor, help bot, moderation and project review discover text models available to the key and prefer Gemini 3.5 Flash when advertised. If unavailable, another advertised model is used. Without the key, they use the Lovable AI gateway on Lovable hosting.
+
+## Email accounts on Vercel
+
+- Sign-in uses email and password only. Signup requires the learner to open the confirmation email; the sign-in page can resend it.
+- Forgot password sends a recovery link to `${window.location.origin}/reset-password`. Only an auth-confirmed recovery session enables a new password.
+- In the external authentication project's URL settings, set the Site URL to `https://neuraaisolutions.vercel.app` and allow `https://neuraaisolutions.vercel.app/**` as a redirect. Configure email sending on that same external project; Lovable Cloud email settings do not configure Vercel's separate authentication project.
+- After repository sync, check Vercel's deployment shows the latest commit and Ready. If automatic deployments are disabled, redeploy from Vercel. Test signup confirmation, a full reset followed by sign-in with the new password, and a tutor question using an enrolled student account. Never paste keys, recovery links, or session tokens in chat.

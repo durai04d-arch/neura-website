@@ -9,7 +9,8 @@ export function selectGeminiModels(models: GeminiCatalogModel[]): string[] {
     if (/image|audio|tts|robotics|embedding/.test(name)) return [];
     return [name.slice("models/".length)];
   }))].sort((a, b) => {
-    const priority = (name: string) => (name.includes("flash") ? 0 : 2) + (/preview|experimental|exp-/.test(name) ? 1 : 0);
+    // Prefer the requested family only when Google actually advertises it.
+    const priority = (name: string) => /^gemini-3\.5-flash(?:-|$)/.test(name) ? -1 : (name.includes("flash") ? 0 : 2) + (/preview|experimental|exp-/.test(name) ? 1 : 0);
     return priority(a) - priority(b) || b.localeCompare(a, undefined, { numeric: true });
   });
 }

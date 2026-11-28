@@ -18,6 +18,15 @@ export async function sendPasswordReset(email: string, origin: string): Promise<
   if (error) throw new Error("We couldn't send the reset email. Please try again in a few minutes.");
 }
 
+export async function resendSignupConfirmation(email: string, origin: string): Promise<void> {
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: email.trim(),
+    options: { emailRedirectTo: `${origin}/auth` },
+  });
+  if (error) throw new Error("We couldn't send the confirmation email. Please try again in a few minutes.");
+}
+
 export async function resetRecoveredPassword(password: string, confirmation: string): Promise<void> {
   if (password.length < 8) throw new Error("Use at least 8 characters for your new password.");
   if (password !== confirmation) throw new Error("The passwords don't match.");

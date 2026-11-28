@@ -1,6 +1,10 @@
 # NEURA LMS roadmap
 
-- [ ] Keep student sign-in email/password only and add email password recovery with a public reset page.
+- [ ] Verify signup confirmation and password reset through the owner's real inbox (waiting for email address and confirmation-link access).
+- [ ] Redeploy email-only sign-in and Gemini updates to neuraaisolutions.vercel.app (Vercel deployment access is unavailable here).
+- [ ] Verify a real AI tutor response on Vercel after redeployment (waiting for deployment and a live student session).
+- [x] Prefer Gemini 3.5 Flash when the account advertises it; retain catalog-based fallbacks (selection tests passed).
+- [x] Keep student sign-in email/password only, add confirmation resend, and verify password recovery code and screens (8 tests passed; browser checked request screens and rejection without recovery session).
 
 - [x] Discover available Gemini text models instead of relying on retired model names (live Vercel key remains outside this workspace).
 - [x] Add student grades and scope student courses/results to the signed-in learner; verify without admin access.
