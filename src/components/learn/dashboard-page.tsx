@@ -7,6 +7,8 @@ import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
 import { courses, getCourse, getCourseImage } from "@/lib/courses";
 import { completedLessonCount } from "@/lib/courses/progress";
+import { studentGrades } from "@/lib/courses/grades";
+import "./lesson-lab.css";
 import { certificatesQueryOptions, enrollmentsQueryOptions, sessionQueryOptions } from "@/lib/learner";
 
 export function LearnError({ error }: { error: unknown }) {
@@ -42,7 +44,13 @@ export function DashboardPage() {
             <p className="learn-band__lead">{mine.length ? "Pick up where you left off." : "You haven't enrolled in a course yet — choose one below to begin."}</p>
           </div>
           <Button asChild variant="outline"><Link to="/grades">My grades <ArrowRight aria-hidden="true" /></Link></Button>
+          <Button asChild><Link to="/courses">Enrol in a course <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
+        <dl className="site-container student-stats">
+          <div><dt>Enrolled courses</dt><dd>{mine.length}</dd></div>
+          <div><dt>Lessons passed</dt><dd>{mine.reduce((sum, { enrollment, course }) => sum + completedLessonCount(enrollment, course.lessons.length), 0)}</dd></div>
+          <div><dt>Certificates</dt><dd>{certificates.length}</dd></div>
+        </dl>
       </section>
 
       {mine.length > 0 && (
@@ -65,6 +73,8 @@ export function DashboardPage() {
                         {certified ? "Certificate earned" : completed === total ? "All lessons done · final project to go" : `${completed} of ${total} lessons done · next: ${course.lessons[next - 1]?.title}`}
                       </p>
                       <ProgressBar percent={enrollment.progress_percent} label={`${course.title} progress`} />
+                      <p className="learn-enrolled__status">Lesson grades: {completed} passed · Project: {studentGrades(enrollment, total, certified).project}</p>
+                      <div className="student-course-links"><Link to="/courses/$courseId" params={{ courseId: course.id }}>View all lessons</Link><Link to="/grades">View grades</Link></div>
                     </div>
                     <Button asChild>
                       {certified ? (

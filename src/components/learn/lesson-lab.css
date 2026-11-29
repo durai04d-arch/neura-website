@@ -1,0 +1,27 @@
+.lesson-lab { margin: 2.5rem 0; padding-block: 1.5rem; border-block: 1px solid var(--site-line); }
+.lesson-lab h2 { font-size: 1.5rem; font-weight: 700; }
+.lesson-lab h3 { font-size: 1.15rem; font-weight: 700; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.lab-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.lab-controls label { display: grid; gap: .5rem; color: var(--site-muted); font-size: .875rem; }
+.lab-controls input { width: 100%; accent-color: var(--site-orange); }
+.lab-diagram, .lab-physics { width: 100%; aspect-ratio: 2 / 1; display: block; background: var(--site-panel); border: 1px solid var(--site-line); border-radius: 8px; }
+.lab-diagram { color: var(--site-cyan); }
+.lab-diagram path { fill: none; stroke: currentColor; stroke-width: 3; }
+.lab-diagram text { fill: var(--site-ink); font-size: 16px; font-family: var(--font-body); }
+.lab-diagram .lab-resistor { stroke: var(--site-orange); }
+.lab-diagram circle { fill: var(--site-orange); }
+.lab-readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-block: 1rem; }
+.lab-readings div { border-left: 2px solid var(--site-cyan); padding-left: .75rem; }
+.lab-readings dt { font-size: .8rem; color: var(--site-muted); }
+.lab-readings dd { font-weight: 700; font-size: 1.2rem; }
+.lab-feedback { margin-block: 1rem; color: var(--site-muted); line-height: 1.6; overflow-wrap: anywhere; }
+.lab-feedback.is-passed { color: var(--site-ink); border-left: 3px solid var(--site-cyan); padding-left: .75rem; }
+.lab-hint { margin-top: 1rem; color: var(--site-muted); line-height: 1.6; }
+.student-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.student-stats div { padding-left: 1rem; border-left: 2px solid var(--site-cyan); }
+.student-stats dt { color: var(--learn-night-muted); font-size: .875rem; }
+.student-stats dd { font-size: 1.75rem; font-weight: 700; }
+.student-course-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .875rem; margin-top: .75rem; }
+.student-course-links a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .lab-controls { grid-template-columns: 1fr; } .lab-readings dd { font-size: 1rem; } .student-stats { gap: .5rem; } .student-stats div { padding-left: .5rem; } }

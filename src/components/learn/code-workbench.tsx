@@ -44,7 +44,7 @@ const makeWorker = (source: string) => new Worker(URL.createObjectURL(new Blob([
  * Editor plus runner. Code runs entirely in the learner's browser, inside a
  * worker (Python, JavaScript) or a sandboxed frame (HTML), never on the server.
  */
-export function CodeWorkbench({ language, code, onChange, onReset }: { language: CodeLanguage; code: string; onChange: (code: string) => void; onReset?: () => void }) {
+export function CodeWorkbench({ language, code, onChange, onReset, onOutput, livePreview = false }: { language: CodeLanguage; code: string; onChange: (code: string) => void; onReset?: () => void; onOutput?: (lines: string[], hasError: boolean) => void; livePreview?: boolean }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [running, setRunning] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
@@ -52,6 +52,11 @@ export function CodeWorkbench({ language, code, onChange, onReset }: { language:
 
   useEffect(() => () => stopRef.current?.(), []);
   useEffect(() => { stopRef.current?.(); setLines([]); setPreview(null); }, [language]);
+  useEffect(() => {
+    if (language !== "html" || !livePreview) return;
+    const timer = setTimeout(() => setPreview(code), 300);
+    return () => clearTimeout(timer);
+  }, [code, language, livePreview]);
 
   function run() {
     stopRef.current?.();
@@ -63,6 +68,8 @@ export function CodeWorkbench({ language, code, onChange, onReset }: { language:
     setLines(isPython && !warmPython ? [{ kind: "info", text: "Loading Python — the first run takes a few seconds…" }] : []);
     setRunning(true);
     const worker = isPython ? (warmPython ??= makeWorker(pythonWorkerSource)) : makeWorker(javascriptWorkerSource);
+    const output: string[] = [];
+    let hasError = false;
     const finish = (kill: boolean, note?: string) => {
       clearTimeout(timer);
       worker.onmessage = null;
@@ -72,6 +79,7 @@ export function CodeWorkbench({ language, code, onChange, onReset }: { language:
         if (isPython) warmPython = null;
       }
       if (note) setLines((current) => [...current, { kind: "info", text: note }]);
+      onOutput?.(output, hasError || kill);
       setRunning(false);
       stopRef.current = null;
     };
@@ -79,7 +87,11 @@ export function CodeWorkbench({ language, code, onChange, onReset }: { language:
     worker.onmessage = (event: MessageEvent<{ kind: "out" | "err" | "done"; text?: string }>) => {
       const { kind, text } = event.data;
       if (kind === "done") finish(false);
-      else setLines((current) => [...current.filter((line) => line.kind !== "info"), { kind, text: text ?? "" }].slice(-500));
+      else {
+        if (kind === "err") hasError = true;
+        else output.push(text ?? "");
+        setLines((current) => [...current.filter((line) => line.kind !== "info"), { kind, text: text ?? "" }].slice(-500));
+      }
     };
     worker.onerror = () => finish(true, "The code runner couldn't start. Check your internet connection and try again.");
     stopRef.current = () => finish(true, "Stopped.");

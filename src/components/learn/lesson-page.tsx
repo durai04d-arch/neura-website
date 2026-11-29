@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
 import { LessonChat } from "@/components/learn/lesson-chat";
+import { LessonLab } from "@/components/learn/lesson-lab";
 import { Button } from "@/components/ui/button";
 import type { Course, Lesson } from "@/lib/courses";
 import { completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
@@ -58,6 +59,8 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
               <h2 id="notes-title">Key points</h2>
               <ul>{lesson.points.map((point) => <li key={point}>{point}</li>)}</ul>
             </section>
+
+            <LessonLab key={`lab-${course.id}-${lessonNumber}`} course={course} lessonNumber={lessonNumber} />
 
             <LessonQuiz
               key={`${course.id}-${lessonNumber}`}

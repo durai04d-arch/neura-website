@@ -10,6 +10,9 @@ import { PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea 
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionQueryOptions } from "@/lib/learner";
+import { getCourse } from "@/lib/courses";
+import { localLessonAnswer } from "@/lib/courses/practice";
+import { Button } from "@/components/ui/button";
 
 type ChatMessage = { id: string; role: "user" | "assistant"; text: string };
 type ChatStatus = "ready" | "submitted" | "streaming";
@@ -34,6 +37,7 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [status, setStatus] = useState<ChatStatus>("ready");
+  const [mode, setMode] = useState<"local" | "ai">("local");
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -64,6 +68,12 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
     const replyId = crypto.randomUUID();
     let reply = "";
     try {
+      if (mode === "local") {
+        const lesson = request.kind === "tutor" ? getCourse(request.courseId)?.lessons[request.lesson - 1] : undefined;
+        reply = localLessonAnswer(lesson, text);
+        setMessages([...history, { id: replyId, role: "assistant", text: reply }]);
+        return;
+      }
       const { data } = await supabase.auth.getSession();
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -84,7 +94,11 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
       if (!reply) throw new Error("The assistant gave no answer. Please try again.");
     } catch (error) {
       // Stopping keeps whatever was already written; anything else is reported.
-      if (!controller.signal.aborted) toast.error(error instanceof Error ? error.message : "The assistant couldn't answer. Please try again.");
+      if (!controller.signal.aborted) {
+        toast.error(error instanceof Error ? error.message : "The assistant couldn't answer. Please try again.");
+        const lesson = request.kind === "tutor" ? getCourse(request.courseId)?.lessons[request.lesson - 1] : undefined;
+        setMessages([...history, { id: replyId, role: "assistant", text: `AI is unavailable. Here is the course guide instead:\n\n${localLessonAnswer(lesson, text)}` }]);
+      }
     } finally {
       setStatus("ready");
     }
@@ -95,14 +109,18 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
       <div className="ai-chat__head">
         <img src={neuraLogo} alt="" />
         <div>
-          <strong>{title}</strong>
+          <strong>{mode === "local" ? "NEURA Course guide" : title}</strong>
           <span>Private · saved only in this browser</span>
         </div>
         {messages.length > 0 && (
-          <button type="button" onClick={() => { abortRef.current?.abort(); setMessages([]); }} aria-label="Clear this conversation">
+          <Button variant="ghost" type="button" onClick={() => { abortRef.current?.abort(); setMessages([]); }} aria-label="Clear this conversation">
             <Trash2 aria-hidden="true" /> Clear
-          </button>
+          </Button>
         )}
+      </div>
+      <div className="flex flex-wrap gap-2 p-3" aria-label="Assistant mode">
+        <Button size="sm" variant={mode === "local" ? "default" : "outline"} aria-pressed={mode === "local"} disabled={status !== "ready"} onClick={() => setMode("local")}>Course guide · no key</Button>
+        <Button size="sm" variant={mode === "ai" ? "default" : "outline"} aria-pressed={mode === "ai"} disabled={status !== "ready"} onClick={() => setMode("ai")}>AI tutor</Button>
       </div>
       <Conversation className="ai-chat__log">
         <ConversationContent className="gap-5">
@@ -111,7 +129,7 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
               <p>{intro}</p>
               <div>
                 {suggestions.map((suggestion) => (
-                  <button key={suggestion} type="button" onClick={() => void send(suggestion)}>{suggestion}</button>
+                  <Button variant="outline" className="h-auto whitespace-normal text-left" key={suggestion} type="button" onClick={() => void send(suggestion)}>{suggestion}</Button>
                 ))}
               </div>
             </div>
