@@ -1,11 +1,12 @@
 # NEURA LMS roadmap
 
-- [ ] Improve the student dashboard with lesson counts, grades, and a clear enrollment path.
-- [ ] Add in-lesson circuit, physics, and coding experiments with key-free automated lesson guidance.
-- [ ] Save current changes for GitHub sync; Vercel redeployment requires the connected repository and Vercel integration.
-- [ ] Verify a real password reset on neuraaisolutions.vercel.app (waiting for student email and inbox link access).
+- [x] Improve the student dashboard with lesson counts, grades, and a clear enrollment path (verified with a non-admin student).
+- [x] Add in-lesson circuit, physics, and coding experiments with key-free automated lesson guidance (browser verified; all 43 tests passed).
+- [ ] Confirm Vercel rebuild and live simulation deployment (no Vercel connection or credentials available; code saved for normal Git sync).
+- [ ] Verify a real password reset for neuraaiadmin@gmail.com end to end (live request accepted with HTTP 200; waiting for owner to open the inbox and recovery link).
+- [ ] Check admin inbox delivery (Gmail access unavailable here; students retain their own private confirmation links).
 
-- [ ] Verify signup confirmation and password reset through the owner's real inbox (waiting for email address and confirmation-link access).
+- [ ] Verify signup confirmation through a real student inbox (waiting for confirmation-link access).
 - [ ] Redeploy email-only sign-in and Gemini updates to neuraaisolutions.vercel.app (Vercel deployment access is unavailable here).
 - [ ] Verify a real AI tutor response on Vercel after redeployment (waiting for deployment and a live student session).
 - [x] Prefer Gemini 3.5 Flash when the account advertises it; retain catalog-based fallbacks (selection tests passed).
@@ -20,7 +21,7 @@
 - [x] Keep stored learner data limited to learner details, registered courses and current course progress; stream lesson videos from YouTube links.
 - [x] Use one ongoing conversation for each learner in the future AI Tutor; choose its storage before implementation.
 - [x] Build student accounts, registered courses, current course progress and YouTube lesson viewing (5 courses, 42 lessons, quiz per lesson).
-- [ ] Add simulations to lessons from content files.
+- [x] Add simulations to lessons using course-aware practice definitions (ideal DC series/parallel circuits, gravity/collision physics, runnable JavaScript, live HTML).
 - [x] Keep the chosen public YouTube videos for lessons (owner confirmed).
 - [x] Build administrator tools and secure role-based management.
 - [x] Add remaining learning and administration routes, then verify the complete set and key flows.
