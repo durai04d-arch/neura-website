@@ -7,17 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { sessionQueryOptions } from "@/lib/learner";
+import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
+import { loginDestination } from "@/lib/login-destination";
 import { resendSignupConfirmation, sendPasswordReset } from "@/lib/password-recovery";
-
-/** Only same-site paths are followed after sign-in. */
-function safePath(path: string | undefined): string {
-  return path && path.startsWith("/") && !path.startsWith("//") ? path : "/dashboard";
-}
 
 export function AuthPage({ redirect }: { redirect: string | undefined }) {
   const router = useRouter();
   const { data: learner } = useQuery(sessionQueryOptions);
+  const { data: isAdmin, isPending: checkingRole } = useQuery({ ...isAdminQueryOptions, enabled: Boolean(learner) });
   const [mode, setMode] = useState<"signin" | "signup" | "forgot" | "confirm">("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,8 +24,8 @@ export function AuthPage({ redirect }: { redirect: string | undefined }) {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (learner) router.history.replace(safePath(redirect));
-  }, [learner, redirect, router]);
+    if (learner && !checkingRole) router.history.replace(loginDestination(redirect, isAdmin === true));
+  }, [learner, redirect, router, checkingRole, isAdmin]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -65,7 +62,7 @@ export function AuthPage({ redirect }: { redirect: string | undefined }) {
     <LearnFrame>
       <section className="learn-auth">
         <div className="learn-auth__card">
-          <p className="site-kicker"><span /> STUDENT PORTAL</p>
+          <p className="site-kicker"><span /> NEURA ACCOUNT</p>
           <h1 className="site-display">{mode === "confirm" ? "Confirm your email." : mode === "forgot" ? "Forgot password?" : mode === "signin" ? "Welcome back." : "Create your account."}</h1>
           <p className="learn-auth__lead">{mode === "confirm" ? "Request a new account confirmation link." : mode === "forgot" ? "Enter your account email to receive a password reset link." : "Enrol in courses and pick up exactly where you left off."}</p>
 

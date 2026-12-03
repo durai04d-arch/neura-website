@@ -43,6 +43,7 @@ use the editor.
 - Default the private assistant to deterministic course-note guidance with no model calls; retain explicit AI mode and label fallback replies so rule-based retrieval is never presented as generative AI.
 - Keep lesson experiments and practice checks browser-only in `LessonLab`, use lazy-loaded Matter.js for physics, and never award certificates or saved course progress from practice output checks.
 - Keep admin screens in `src/components/admin` under `/_authenticated/admin`, and let database row rules based on `has_role` decide what an admin may read or remove; the UI check is only for display.
+- Wrap admin pages in `AdminFrame`, not `LearnFrame`; shared email login chooses the existing role's workspace while a workspace switch keeps admin management separate from personal learning.
 - Keep progress rules (unlocking, quiz pass, percentage) as pure functions in `src/lib/courses/progress.ts` and student UI in `src/components/learn`; rules stay testable and apart from the public brand pages.
 - Read the signed-in learner through `sessionQueryOptions` in `src/lib/learner.ts`; the single auth listener in `__root.tsx` keeps it fresh, so pages never add their own listeners.
 - Handle password recovery in the single root auth listener and public reset route; only an Auth-confirmed recovery event enables password updates, and recovery never asks for the old password.

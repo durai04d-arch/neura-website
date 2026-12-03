@@ -1,12 +1,14 @@
 import { FlavorSwitcher } from "./flavor-switcher";
-import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
   BookOpen,
   Cpu,
   Menu,
+  LogIn,
+  LogOut,
   Network,
   Orbit,
 } from "lucide-react";
@@ -14,6 +16,8 @@ import {
 import neuraLogo from "@/assets/neura-logo.webp";
 import { Button } from "@/components/ui/button";
 import { sessionQueryOptions } from "@/lib/learner";
+import { supabase } from "@/integrations/supabase/client";
+import "./login-navigation.css";
 import { sitePages, type SitePageDefinition } from "@/lib/site-content";
 
 type RoutePath =
@@ -57,7 +61,16 @@ const footerLinks: { label: string; to: RoutePath }[] = [
 /** Signed-in learners go straight to their courses; everyone else sees the catalogue. */
 function PortalLink() {
   const { data: learner } = useQuery(sessionQueryOptions);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
+  }
   return (
+    <>
     <Button asChild size="sm" className="site-header__cta">
       {learner ? (
         <Link to="/dashboard">My learning <ArrowRight aria-hidden="true" /></Link>
@@ -65,6 +78,8 @@ function PortalLink() {
         <Link to="/courses">Student Portal <ArrowRight aria-hidden="true" /></Link>
       )}
     </Button>
+    {learner ? <Button variant="outline" size="icon" title="Sign out" aria-label="Sign out" onClick={signOut}><LogOut /></Button> : <Button asChild variant="outline" size="sm" className="site-header__login"><Link to="/auth"><LogIn aria-hidden="true" />Sign in</Link></Button>}
+    </>
   );
 }
 

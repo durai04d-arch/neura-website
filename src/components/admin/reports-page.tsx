@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
-import { LearnFrame } from "@/components/learn/learn-frame";
+import { AdminFrame } from "@/components/admin/admin-frame";
 import { Button } from "@/components/ui/button";
 import { getCourse } from "@/lib/courses";
 import { deleteLessonMessage, dismissReports, isAdminQueryOptions, reportedMessagesQueryOptions } from "@/lib/learner";
@@ -18,7 +18,7 @@ export function ReportsPage() {
   const busy = keep.isPending || remove.isPending;
 
   return (
-    <LearnFrame portal>
+    <AdminFrame>
       <section className="learn-band learn-band--slim">
         <div className="site-container">
           <p className="site-kicker"><span /> ADMIN</p>
@@ -45,6 +45,6 @@ export function ReportsPage() {
           )}
         </div>
       </section>
-    </LearnFrame>
+    </AdminFrame>
   );
 }

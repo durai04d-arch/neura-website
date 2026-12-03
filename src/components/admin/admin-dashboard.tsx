@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { ShieldCheck, ShieldOff } from "lucide-react";
 import { toast } from "sonner";
 
-import { LearnFrame } from "@/components/learn/learn-frame";
+import { AdminFrame } from "@/components/admin/admin-frame";
 import { Button } from "@/components/ui/button";
 import { setAdminRole as setAdminRoleFn, type AdminRoleResult } from "@/lib/admin.functions";
 import { canChangeAdminRoles } from "@/lib/admin-rules";
@@ -46,7 +46,7 @@ export function AdminDashboardPage() {
   });
 
   return (
-    <LearnFrame portal>
+    <AdminFrame>
       <section className="learn-band learn-band--slim">
         <div className="site-container">
           <p className="site-kicker"><span /> ADMIN</p>
@@ -167,6 +167,6 @@ export function AdminDashboardPage() {
           )}
         </div>
       </section>
-    </LearnFrame>
+    </AdminFrame>
   );
 }

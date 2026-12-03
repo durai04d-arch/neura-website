@@ -1,0 +1,12 @@
+.site-header__login { flex-shrink: 0; }
+@media (max-width: 1240px) {
+  .site-header .site-navigation { display: none; }
+  .site-header .site-mobile-menu { display: block; }
+}
+@media (max-width: 640px) {
+  .site-header__actions { gap: 6px; }
+  .site-header__inner { gap: 8px; }
+  .site-header .site-brand__logo { width: 84px; }
+  .site-header .flavor-switcher select { width: 104px; max-width: 104px; }
+  .site-header__login { padding-inline: 10px; }
+}

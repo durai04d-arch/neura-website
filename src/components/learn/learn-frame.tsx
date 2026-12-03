@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Code2, ExternalLink, Flag, GraduationCap, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, GraduationCap, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import neuraLogo from "@/assets/neura-logo.webp";
@@ -45,18 +45,9 @@ function PortalHeader({ name }: { name: string | undefined }) {
           <Link to="/help" activeProps={{ className: "is-active" }} aria-label="Help">
             <LifeBuoy aria-hidden="true" /> <span>Help</span>
           </Link>
-          {isAdmin && (
-            <Link to="/admin" activeProps={{ className: "is-active" }} aria-label="Admin overview">
-              <ShieldCheck aria-hidden="true" /> <span>Admin</span>
-            </Link>
-          )}
-          {isAdmin && (
-            <Link to="/admin/reports" activeProps={{ className: "is-active" }} aria-label="Reports">
-              <Flag aria-hidden="true" /> <span>Reports</span>
-            </Link>
-          )}
         </nav>
         <div className="portal-header__account">
+          {isAdmin && <Button asChild variant="ghost" size="icon" className="portal-header__site" title="Switch to Admin Console"><Link to="/admin" aria-label="Switch to Admin Console"><ShieldCheck /></Link></Button>}
           {name && <span className="portal-header__name">{name}</span>}
           <Link to="/" className="portal-header__site" aria-label="Back to website">
             <ExternalLink aria-hidden="true" /> <span>Back to website</span>
