@@ -1685,7 +1685,7 @@ a.learn-outline__row:hover { background: color-mix(in oklch, var(--site-orange) 
 .learn-enrolled__status { margin-top: 0.35rem; font-size: 0.9rem; color: var(--site-muted); }
 .learn-empty { display: grid; gap: 1.25rem; justify-items: center; padding: 7rem 1.5rem; text-align: center; }
 .learn-empty h1 { font-size: 2rem; }
-.learn-empty a { color: var(--site-orange); font-weight: 600; }
+.learn-empty a:not(.inline-flex) { color: var(--site-orange); font-weight: 600; }
 .learn-auth { display: grid; place-items: center; padding: 4rem 1.5rem 5rem; background: var(--learn-night); }
 .learn-auth__card { width: min(100%, 27rem); padding: 2.25rem; border-radius: 1.25rem; background: var(--site-panel); box-shadow: 0 40px 90px -50px color-mix(in oklch, var(--site-orange) 80%, transparent); }
 .learn-auth__card h1 { font-size: 2.1rem; }

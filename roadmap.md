@@ -1,5 +1,7 @@
 # NEURA LMS roadmap
 
+- [x] Fix unreadable My grades and other button labels across portal designs; verified dashboard on desktop/phone, all four outline themes, and grades enrollment button.
+
 - [x] Improve the student dashboard with lesson counts, grades, and a clear enrollment path (verified with a non-admin student).
 - [x] Add in-lesson circuit, physics, and coding experiments with key-free automated lesson guidance (browser verified; all 43 tests passed).
 - [ ] Confirm Vercel rebuild and live simulation deployment (no Vercel connection or credentials available; code saved for normal Git sync).
