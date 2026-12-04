@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -33,6 +34,7 @@ export type Database = {
           issued_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           id?: string
@@ -65,6 +67,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           current_lesson?: number
@@ -105,6 +108,7 @@ export type Database = {
           parent_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body: string
@@ -151,6 +155,7 @@ export type Database = {
           message_id: string
           reporter_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -188,6 +193,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -210,6 +216,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

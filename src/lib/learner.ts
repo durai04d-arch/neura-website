@@ -42,6 +42,9 @@ export const enrollmentsQueryOptions = queryOptions({
 export async function enrollInCourse(courseId: string): Promise<void> {
   const { data } = await supabase.auth.getUser();
   if (!data.user) throw new Error("Please sign in to enrol.");
+  const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
+  if (roleError) throw new Error("We couldn't check your account access. Please try again.");
+  if (isAdmin === true) throw new Error("Admin accounts cannot enrol in student courses.");
   const { error } = await supabase.from("course_enrollments").insert({ course_id: courseId, user_id: data.user.id });
   // 23505 = already enrolled; treat as success.
   if (error && error.code !== "23505") throw new Error("We couldn't enrol you. Please try again.");

@@ -15,7 +15,7 @@ import {
 
 import neuraLogo from "@/assets/neura-logo.webp";
 import { Button } from "@/components/ui/button";
-import { sessionQueryOptions } from "@/lib/learner";
+import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
 import { supabase } from "@/integrations/supabase/client";
 import "./login-navigation.css";
 import { sitePages, type SitePageDefinition } from "@/lib/site-content";
@@ -61,6 +61,7 @@ const footerLinks: { label: string; to: RoutePath }[] = [
 /** Signed-in learners go straight to their courses; everyone else sees the catalogue. */
 function PortalLink() {
   const { data: learner } = useQuery(sessionQueryOptions);
+  const { data: isAdmin } = useQuery({ ...isAdminQueryOptions, enabled: Boolean(learner) });
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   async function signOut() {
@@ -73,7 +74,7 @@ function PortalLink() {
     <>
     <Button asChild size="sm" className="site-header__cta">
       {learner ? (
-        <Link to="/dashboard">My learning <ArrowRight aria-hidden="true" /></Link>
+        <Link to={isAdmin ? "/admin" : "/dashboard"}>{isAdmin ? "Admin console" : "My learning"} <ArrowRight aria-hidden="true" /></Link>
       ) : (
         <Link to="/courses">Student Portal <ArrowRight aria-hidden="true" /></Link>
       )}

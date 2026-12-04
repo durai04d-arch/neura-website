@@ -3,7 +3,7 @@ import { GradesPage } from "@/components/learn/grades-page";
 import { LearnError } from "@/components/learn/dashboard-page";
 import { certificatesQueryOptions, enrollmentsQueryOptions } from "@/lib/learner";
 
-export const Route = createFileRoute("/_authenticated/grades")({
+export const Route = createFileRoute("/_authenticated/_student/grades")({
   loader: ({ context }) => Promise.all([
     context.queryClient.ensureQueryData(enrollmentsQueryOptions),
     context.queryClient.ensureQueryData(certificatesQueryOptions),

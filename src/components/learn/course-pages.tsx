@@ -7,7 +7,7 @@ import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
 import { courses, getCourseImage, type Course } from "@/lib/courses";
 import { completedLessonCount, isLessonUnlocked } from "@/lib/courses/progress";
-import { enrollInCourse, enrollmentsQueryOptions, sessionQueryOptions } from "@/lib/learner";
+import { enrollInCourse, enrollmentsQueryOptions, isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
 
 export function CourseCard({ course, percent }: { course: Course; percent?: number }) {
   return (
@@ -48,7 +48,8 @@ export function CourseDetailPage({ course }: { course: Course }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: learner } = useQuery(sessionQueryOptions);
-  const { data: enrollments } = useQuery({ ...enrollmentsQueryOptions, enabled: Boolean(learner) });
+  const { data: isAdmin } = useQuery({ ...isAdminQueryOptions, enabled: Boolean(learner) });
+  const { data: enrollments } = useQuery({ ...enrollmentsQueryOptions, enabled: Boolean(learner) && isAdmin === false });
   const enrollment = enrollments?.find((item) => item.course_id === course.id);
   const total = course.lessons.length;
   const completed = completedLessonCount(enrollment, total);
@@ -79,6 +80,12 @@ export function CourseDetailPage({ course }: { course: Course }) {
                 <Button asChild size="lg">
                   <Link to="/auth" search={{ redirect: `/courses/${course.id}` }}>Sign in to enrol <ArrowRight aria-hidden="true" /></Link>
                 </Button>
+              ) : isAdmin === undefined ? (
+                <Button size="lg" disabled>Checking access…</Button>
+              ) : isAdmin ? (
+                <Button asChild size="lg">
+                  <Link to="/admin">Open admin console <ArrowRight aria-hidden="true" /></Link>
+                </Button>
               ) : enrollment ? (
                 <Button asChild size="lg">
                   <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(nextLesson) }}>
@@ -91,6 +98,7 @@ export function CourseDetailPage({ course }: { course: Course }) {
                 </Button>
               )}
             </div>
+            {isAdmin === true && <p className="learn-card__meta learn-card__meta--light">Admin accounts can review course details but cannot enrol as students.</p>}
             {enrollment && <ProgressBar percent={enrollment.progress_percent} label="Course progress" />}
           </div>
           <img src={getCourseImage(course.id)} alt={`${course.title} course artwork`} className="learn-course-hero__image" />
@@ -103,7 +111,7 @@ export function CourseDetailPage({ course }: { course: Course }) {
             {course.lessons.map((lesson, index) => {
               const number = index + 1;
               const done = number <= completed;
-              const open = Boolean(enrollment) && isLessonUnlocked(number, completed);
+              const open = isAdmin === false && Boolean(enrollment) && isLessonUnlocked(number, completed);
               const row = (
                 <>
                   <span className="learn-outline__number">{String(number).padStart(2, "0")}</span>

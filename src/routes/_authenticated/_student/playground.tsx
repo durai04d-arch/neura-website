@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LearnError } from "@/components/learn/dashboard-page";
 import { PlaygroundPage } from "@/components/learn/project-pages";
 
-export const Route = createFileRoute("/_authenticated/playground")({
+export const Route = createFileRoute("/_authenticated/_student/playground")({
   head: () => ({
     meta: [
       { title: "Coding Playground — NEURA Student Portal" },

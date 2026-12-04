@@ -1,14 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { format } from "date-fns";
-import { ShieldCheck, ShieldOff } from "lucide-react";
-import { toast } from "sonner";
 
 import { AdminFrame } from "@/components/admin/admin-frame";
-import { Button } from "@/components/ui/button";
-import { setAdminRole as setAdminRoleFn, type AdminRoleResult } from "@/lib/admin.functions";
-import { canChangeAdminRoles } from "@/lib/admin-rules";
+import { canAccessAdmin } from "@/lib/admin-rules";
 import { courses } from "@/lib/courses";
 import { adminOverviewQueryOptions, isAdminQueryOptions, reportedMessagesQueryOptions } from "@/lib/learner";
 
@@ -19,31 +14,11 @@ function formatDate(value: string): string {
 
 /** Admin overview: who is learning, how far they got, and who may manage the portal. */
 export function AdminDashboardPage() {
-  const queryClient = useQueryClient();
-  const setAdminRole = useServerFn(setAdminRoleFn);
   const { data: isAdmin, isPending: checking } = useQuery(isAdminQueryOptions);
-  const allowed = canChangeAdminRoles(isAdmin);
+  const allowed = canAccessAdmin(isAdmin);
   const { data: overview, isPending, isError } = useQuery({ ...adminOverviewQueryOptions, enabled: allowed });
   const { data: reported } = useQuery({ ...reportedMessagesQueryOptions, enabled: allowed });
   const openReports = reported?.length ?? 0;
-
-  const refresh = () => {
-    void queryClient.invalidateQueries({ queryKey: adminOverviewQueryOptions.queryKey });
-    void queryClient.invalidateQueries({ queryKey: isAdminQueryOptions.queryKey });
-  };
-  const changeRole = useMutation({
-    mutationFn: async (input: { userId: string; action: "grant" | "revoke" }): Promise<AdminRoleResult> =>
-      setAdminRole({ data: input }),
-    onSuccess: (result) => {
-      if (result.ok) {
-        toast.success("Admin access updated.");
-        refresh();
-      } else {
-        toast.error(result.error);
-      }
-    },
-    onError: () => toast.error("We couldn't update admin access. Please try again."),
-  });
 
   return (
     <AdminFrame>
@@ -141,16 +116,7 @@ export function AdminDashboardPage() {
                           <td>{learner.certificates}</td>
                           <td>
                             <div className="admin-access">
-                              {learner.isAdmin && <span className="admin-access__badge">Admin</span>}
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                disabled={changeRole.isPending}
-                                onClick={() => changeRole.mutate({ userId: learner.id, action: learner.isAdmin ? "revoke" : "grant" })}
-                              >
-                                {learner.isAdmin ? <ShieldOff aria-hidden="true" /> : <ShieldCheck aria-hidden="true" />}
-                                {learner.isAdmin ? "Remove admin" : "Make admin"}
-                              </Button>
+                              {learner.isAdmin ? <span className="admin-access__badge">Administrator</span> : <span>Student</span>}
                             </div>
                           </td>
                         </tr>
@@ -161,7 +127,7 @@ export function AdminDashboardPage() {
               )}
 
               <p className="admin-note">
-                Reported messages are reviewed on the <Link to="/admin/reports">reports page</Link>.
+                Administrator access is fixed to the invited owner and cannot be changed here. Reported messages are reviewed on the <Link to="/admin/reports">reports page</Link>.
               </p>
             </>
           )}

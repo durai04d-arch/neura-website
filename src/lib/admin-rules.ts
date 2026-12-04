@@ -1,14 +1,8 @@
-/** Pure rules for who may change admin access. Kept apart from the UI so they can be tested. */
+/** Pure access and reporting rules, kept apart from the UI so they can be tested. */
 
-/** Only an account the database has marked as admin may change admin access. */
-export function canChangeAdminRoles(isAdmin: boolean | undefined): boolean {
+/** Only an account the database has marked as admin may open the admin console. */
+export function canAccessAdmin(isAdmin: boolean | undefined): boolean {
   return isAdmin === true;
-}
-
-/** The last remaining admin can never be removed, so the portal is never left unmanaged. */
-export function canRevokeAdmin(adminIds: readonly string[], targetUserId: string): boolean {
-  if (!adminIds.includes(targetUserId)) return false;
-  return adminIds.length > 1;
 }
 
 /** Average progress across a course's registrations; no registrations means no progress. */

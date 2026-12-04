@@ -20,11 +20,14 @@ export const postLessonMessage = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => messageInput.parse(input))
   .handler(async ({ data, context }): Promise<PostMessageResult> => {
     const { supabase, userId } = context;
+    const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+    if (roleError) throw new Error("We couldn't check your account access. Please try again.");
+    if (isAdmin === true) throw new Error("Admin accounts cannot use student discussions.");
     const course = getCourse(data.courseId);
     if (!course?.lessons[data.lesson - 1]) throw new Error("That lesson couldn't be found.");
 
     const [{ data: enrollment }, { data: profile }, { count }] = await Promise.all([
-      supabase.from("course_enrollments").select("id").eq("course_id", data.courseId).maybeSingle(),
+      supabase.from("course_enrollments").select("id").eq("user_id", userId).eq("course_id", data.courseId).maybeSingle(),
       supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
       supabase
         .from("lesson_messages")
@@ -76,11 +79,15 @@ export const submitProject = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => projectInput.parse(input))
   .handler(async ({ data, context }): Promise<ProjectReview> => {
     const { supabase, userId } = context;
+    const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+    if (roleError) throw new Error("We couldn't check your account access. Please try again.");
+    if (isAdmin === true) throw new Error("Admin accounts cannot submit student projects.");
     const course = getCourse(data.courseId);
     if (!course) throw new Error("That course couldn't be found.");
     const { data: enrollment } = await supabase
       .from("course_enrollments")
       .select("current_lesson, progress_percent")
+      .eq("user_id", userId)
       .eq("course_id", course.id)
       .maybeSingle();
     const total = course.lessons.length;

@@ -5,7 +5,7 @@ import { LessonPage } from "@/components/learn/lesson-page";
 import { getCourse } from "@/lib/courses";
 import { enrollmentsQueryOptions } from "@/lib/learner";
 
-export const Route = createFileRoute("/_authenticated/learn/$courseId/$lesson")({
+export const Route = createFileRoute("/_authenticated/_student/learn/$courseId/$lesson")({
   loader: ({ context, params }) => {
     const course = getCourse(params.courseId);
     const lessonNumber = Number(params.lesson);

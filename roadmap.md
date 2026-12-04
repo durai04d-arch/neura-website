@@ -1,5 +1,7 @@
 # NEURA LMS roadmap
 
+- [ ] Lock the invited admin role against in-app changes and keep admin accounts out of student enrollment, lessons, grades, discussions, projects and certificates.
+
 - [x] Separate admin pages from the student workspace, retain shared email login, and add a quick website sign-in with a course enrollment path; verified admin switching, student enrollment, denied admin reads, and mobile layout (11 tests passed).
 
 - [x] Fix unreadable My grades and other button labels across portal designs; verified dashboard on desktop/phone, all four outline themes, and grades enrollment button.

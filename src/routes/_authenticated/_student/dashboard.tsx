@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DashboardPage, LearnError } from "@/components/learn/dashboard-page";
 import { certificatesQueryOptions, enrollmentsQueryOptions } from "@/lib/learner";
 
-export const Route = createFileRoute("/_authenticated/dashboard")({
+export const Route = createFileRoute("/_authenticated/_student/dashboard")({
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(enrollmentsQueryOptions), context.queryClient.ensureQueryData(certificatesQueryOptions)]),
   head: () => ({
     meta: [

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, ExternalLink, Flag, LogOut, Users, ShieldCheck } from "lucide-react";
+import { ExternalLink, Flag, LogOut, Users, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import neuraLogo from "@/assets/neura-logo.webp";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,6 @@ export function AdminFrame({ children }: { children: ReactNode }) {
         <Link to="/admin" className="admin-brand"><img src={neuraLogo} alt="NEURA" /><span><ShieldCheck aria-hidden="true" />Admin Console</span></Link>
         <div className="admin-header__account">
           {learner?.name && <span className="admin-header__name">{learner.name}</span>}
-          <Button asChild variant="outline" size="sm"><Link to="/dashboard"><BookOpen aria-hidden="true" />Student Portal</Link></Button>
           <Button asChild variant="ghost" size="icon" title="Back to website"><Link to="/" aria-label="Back to website"><ExternalLink /></Link></Button>
           <Button variant="ghost" size="icon" title="Sign out" aria-label="Sign out" onClick={signOut}><LogOut /></Button>
         </div>

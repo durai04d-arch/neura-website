@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LearnError } from "@/components/learn/dashboard-page";
 import { HelpPage } from "@/components/learn/help-page";
 
-export const Route = createFileRoute("/_authenticated/help")({
+export const Route = createFileRoute("/_authenticated/_student/help")({
   head: () => ({
     meta: [
       { title: "Help — NEURA Student Portal" },

@@ -5,7 +5,7 @@ import { ProjectPage } from "@/components/learn/project-pages";
 import { getCourse } from "@/lib/courses";
 import { certificatesQueryOptions, enrollmentsQueryOptions } from "@/lib/learner";
 
-export const Route = createFileRoute("/_authenticated/learn/$courseId/project")({
+export const Route = createFileRoute("/_authenticated/_student/learn/$courseId/project")({
   loader: ({ context, params }) => {
     if (!getCourse(params.courseId)) throw notFound();
     return Promise.all([context.queryClient.ensureQueryData(enrollmentsQueryOptions), context.queryClient.ensureQueryData(certificatesQueryOptions)]);

@@ -78,8 +78,8 @@ const chatSchema = z.object({
     .max(40),
 });
 
-/** Returns the signed-in learner's id from the request's bearer token, or null. */
-async function verifyLearner(request: Request): Promise<string | null> {
+/** Returns the signed-in learner's id and role from the request's bearer token, or null. */
+async function verifyLearner(request: Request): Promise<{ id: string; isAdmin: boolean } | null> {
   const token = request.headers.get("authorization")?.replace(/^Bearer /, "");
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -89,14 +89,17 @@ async function verifyLearner(request: Request): Promise<string | null> {
     global: {
       fetch: (input, init) => {
         const headers = new Headers(init?.headers);
-        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        headers.set("Authorization", `Bearer ${token}`);
         headers.set("apikey", key);
         return fetch(input, { ...init, headers });
       },
     },
   });
   const { data, error } = await client.auth.getClaims(token);
-  return error || !data?.claims.sub ? null : data.claims.sub;
+  if (error || !data?.claims.sub) return null;
+  const { data: isAdmin, error: roleError } = await client.rpc("has_role", { _user_id: data.claims.sub, _role: "admin" });
+  if (roleError) return null;
+  return { id: data.claims.sub, isAdmin: isAdmin === true };
 }
 
 function tutorInstructions(course: Course, lessonNumber: number): string | null {
@@ -141,7 +144,9 @@ function aiFailure(error: unknown): Response {
 
 /** POST /api/chat — streams the assistant's reply as plain text. */
 export async function handlePortalChat(request: Request): Promise<Response> {
-  if (!(await verifyLearner(request))) return new Response("Please sign in again.", { status: 401 });
+  const learner = await verifyLearner(request);
+  if (!learner) return new Response("Please sign in again.", { status: 401 });
+  if (learner.isAdmin) return new Response("Admin accounts cannot use the student assistant.", { status: 403 });
   const parsed = chatSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return new Response("That message couldn't be sent.", { status: 400 });
   const { kind, courseId, lesson, messages } = parsed.data;

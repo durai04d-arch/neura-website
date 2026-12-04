@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Code2, ExternalLink, GraduationCap, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck } from "lucide-react";
+import { BookOpen, Code2, ExternalLink, GraduationCap, LayoutDashboard, LifeBuoy, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 
 import neuraLogo from "@/assets/neura-logo.webp";
@@ -13,8 +13,6 @@ import { isAdminQueryOptions, sessionQueryOptions } from "@/lib/learner";
 function PortalHeader({ name }: { name: string | undefined }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { data: isAdmin } = useQuery(isAdminQueryOptions);
-
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
@@ -47,7 +45,6 @@ function PortalHeader({ name }: { name: string | undefined }) {
           </Link>
         </nav>
         <div className="portal-header__account">
-          {isAdmin && <Button asChild variant="ghost" size="icon" className="portal-header__site" title="Switch to Admin Console"><Link to="/admin" aria-label="Switch to Admin Console"><ShieldCheck /></Link></Button>}
           {name && <span className="portal-header__name">{name}</span>}
           <Link to="/" className="portal-header__site" aria-label="Back to website">
             <ExternalLink aria-hidden="true" /> <span>Back to website</span>
@@ -68,7 +65,9 @@ function PortalHeader({ name }: { name: string | undefined }) {
  */
 export function LearnFrame({ children, portal = false }: { children: ReactNode; portal?: boolean }) {
   const { data: learner } = useQuery(sessionQueryOptions);
-  const inPortal = portal || Boolean(learner);
+  const { data: isAdmin } = useQuery({ ...isAdminQueryOptions, enabled: Boolean(learner) });
+  // Admins can browse public course information, but never receive a student workspace.
+  const inPortal = portal || (Boolean(learner) && isAdmin === false);
   return (
     <div className={inPortal ? "site-shell learn-shell learn-shell--portal" : "site-shell learn-shell"}>
       {inPortal ? <PortalHeader name={learner?.name} /> : <SiteHeader />}
