@@ -1,6 +1,6 @@
 # NEURA LMS roadmap
 
-- [ ] Lock the invited admin role against in-app changes and keep admin accounts out of student enrollment, lessons, grades, discussions, projects and certificates.
+- [x] Lock the invited admin role against in-app changes and keep admin accounts out of student enrollment, lessons, grades, discussions, projects and certificates.
 
 - [x] Separate admin pages from the student workspace, retain shared email login, and add a quick website sign-in with a course enrollment path; verified admin switching, student enrollment, denied admin reads, and mobile layout (11 tests passed).
 
@@ -9,7 +9,7 @@
 - [x] Improve the student dashboard with lesson counts, grades, and a clear enrollment path (verified with a non-admin student).
 - [x] Add in-lesson circuit, physics, and coding experiments with key-free automated lesson guidance (browser verified; all 43 tests passed).
 - [ ] Confirm Vercel rebuild and live simulation deployment (no Vercel connection or credentials available; code saved for normal Git sync).
-- [ ] Verify a real password reset for neuraaiadmin@gmail.com end to end (live request accepted with HTTP 200; waiting for owner to open the inbox and recovery link).
+- [x] Verify a real password reset for neuraaiadmin@gmail.com end to end (owner confirmed reset password is working).
 - [ ] Check admin inbox delivery (Gmail access unavailable here; students retain their own private confirmation links).
 
 - [ ] Verify signup confirmation through a real student inbox (waiting for confirmation-link access).
