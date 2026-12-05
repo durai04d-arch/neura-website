@@ -8,13 +8,14 @@
 
 - [x] Improve the student dashboard with lesson counts, grades, and a clear enrollment path (verified with a non-admin student).
 - [x] Add in-lesson circuit, physics, and coding experiments with key-free automated lesson guidance (browser verified; all 43 tests passed).
-- [ ] Confirm Vercel rebuild and live simulation deployment (no Vercel connection or credentials available; code saved for normal Git sync).
+- [x] Prepare and verify the Vercel client demo: all four public designs, five courses, email-only sign-in, password-reset screen and the latest separate admin console are live with no browser errors.
+- [ ] Verify the signed-in Vercel student demo: enrolment, simulations, grades and AI tutor (no Vercel account or live student session is available here).
 - [x] Verify a real password reset for neuraaiadmin@gmail.com end to end (owner confirmed reset password is working).
-- [ ] Check admin inbox delivery (Gmail access unavailable here; students retain their own private confirmation links).
+- [x] Check admin inbox delivery (owner confirmed the Vercel password-reset email flow works).
 
 - [ ] Verify signup confirmation through a real student inbox (waiting for confirmation-link access).
-- [ ] Redeploy email-only sign-in and Gemini updates to neuraaisolutions.vercel.app (Vercel deployment access is unavailable here).
-- [ ] Verify a real AI tutor response on Vercel after redeployment (waiting for deployment and a live student session).
+- [x] Confirm email-only sign-in and Gemini updates are included in the current Vercel deployment (latest admin separation is also present).
+- [ ] Verify a real AI tutor response on Vercel (deployment is current; waiting for a live student session).
 - [x] Prefer Gemini 3.5 Flash when the account advertises it; retain catalog-based fallbacks (selection tests passed).
 - [x] Keep student sign-in email/password only, add confirmation resend, and verify password recovery code and screens (8 tests passed; browser checked request screens and rejection without recovery session).
 
