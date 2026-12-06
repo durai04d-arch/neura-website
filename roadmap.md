@@ -1,5 +1,7 @@
 # NEURA LMS roadmap
 
+- [x] Add modern card spotlights, tactile hover motion, cover light sweeps and accent shimmers across four designs, with touch and reduced-motion safeguards.
+
 - [x] Lock the invited admin role against in-app changes and keep admin accounts out of student enrollment, lessons, grades, discussions, projects and certificates.
 
 - [x] Separate admin pages from the student workspace, retain shared email login, and add a quick website sign-in with a course enrollment path; verified admin switching, student enrollment, denied admin reads, and mobile layout (11 tests passed).

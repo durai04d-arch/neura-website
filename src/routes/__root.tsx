@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { IntroSplash } from "@/components/site/intro-splash";
+import { MotionEffects } from "@/components/site/motion-effects";
 import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
@@ -153,6 +154,7 @@ function RootComponent() {
       <Outlet />
       <Toaster />
       <IntroSplash />
+      <MotionEffects />
     </QueryClientProvider>
   );
 }

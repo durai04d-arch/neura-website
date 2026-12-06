@@ -2121,3 +2121,79 @@ a.learn-outline__row:hover { background: color-mix(in oklch, var(--site-orange) 
 @keyframes intro-wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-28px); } }
 @keyframes intro-pulse { 50% { opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .intro-glow, .intro-wave span, .intro-cursor { animation: none; } }
+
+/* Motion language: restrained light, tactile depth, no decorative particle blobs. */
+:root {
+  --motion-highlight: color-mix(in oklab, var(--site-cyan) 16%, transparent);
+  --motion-edge: color-mix(in oklab, var(--site-orange) 62%, var(--site-line));
+  --motion-shadow: 0 14px 28px -20px color-mix(in oklab, var(--site-ink) 45%, transparent);
+  --motion-spectrum: linear-gradient(110deg, var(--site-orange) 15%, var(--site-yellow) 38%, var(--site-cyan) 55%, var(--site-orange) 85%);
+  --motion-ribbon: linear-gradient(115deg, transparent 30%, color-mix(in oklab, var(--site-cyan) 8%, transparent) 43%, color-mix(in oklab, var(--site-orange) 10%, transparent) 49%, transparent 62%);
+}
+
+:is(.platform-info-card, .platform-tech-card, .showcase-card, .learn-card, .pa-card, .sf-card, .bt-cohort, .bt-mentor) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.platform-info-card, .platform-tech-card, .showcase-card, .learn-card, .pa-card, .sf-card, .bt-cohort, .bt-mentor)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--motion-x, 50%) var(--motion-y, 50%), var(--motion-highlight), transparent 72%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.platform-info-card, .platform-tech-card, .showcase-card, .learn-card, .pa-card, .sf-card, .bt-cohort, .bt-mentor) {
+    transition: transform 480ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease, border-color 320ms ease;
+  }
+  [data-motion-active], .platform-motion-ready [data-platform-reveal].is-visible[data-motion-active] {
+    transform: perspective(1000px) translateY(-3px) rotateX(var(--motion-rx, 0deg)) rotateY(var(--motion-ry, 0deg));
+    border-color: var(--motion-edge);
+    box-shadow: var(--motion-shadow);
+    transition-delay: 0s;
+  }
+  [data-motion-active]::after { opacity: 1; }
+  :is(.site-shell, .learn-shell) :is([data-slot="button"], .pa-btn, .sf-btn, .bt-btn) {
+    transition: transform 380ms cubic-bezier(.22,1.4,.36,1), background-color 180ms ease, box-shadow 180ms ease;
+  }
+  :is(.site-shell, .learn-shell) :is([data-slot="button"], .pa-btn, .sf-btn, .bt-btn):hover { transform: translateY(-2px); }
+  :is(.site-shell, .learn-shell) :is([data-slot="button"], .pa-btn, .sf-btn, .bt-btn):active { transform: translateY(0) scale(.98); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.platform-hero, .showcase-hero, .pa-hero, .sf-hero, .bt-hero) { position: relative; isolation: isolate; overflow: clip; }
+  :is(.platform-hero, .showcase-hero, .pa-hero, .sf-hero, .bt-hero)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--motion-ribbon);
+    background-size: 240% 100%;
+    animation: neura-light-pass 14s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* Image-backed covers place the light above the photograph, below the copy. */
+  :is(.platform-hero, .showcase-hero)::after { z-index: 0; }
+  :is(.platform-hero__title span:last-child, .pa h1 span, .bt h1 em) {
+    background: var(--motion-spectrum);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: neura-spectrum 10s ease-in-out infinite alternate;
+  }
+  :is(.sf-badge, .bt-pill) { animation: neura-badge-light 5s ease-in-out infinite; }
+  :is(.learn-progress, .bt-meter) > i { transition: width 800ms cubic-bezier(.22,1,.36,1); }
+}
+@keyframes neura-light-pass { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+@keyframes neura-spectrum { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes neura-badge-light { 50% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--site-cyan) 12%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.platform-info-card, .platform-tech-card, .showcase-card, .learn-card, .pa-card, .sf-card, .bt-cohort, .bt-mentor) { transform: none; transition: none; }
+  [data-motion-active]::after { opacity: 0; }
+}
