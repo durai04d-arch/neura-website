@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Navigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, Circle, Lock, Printer, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import neuraLogo from "@/assets/neura-logo.webp";
+import { OwnedCertificate } from "@/components/learn/certificate-view";
 import { CodeWorkbench, languageLabels } from "@/components/learn/code-workbench";
 import { LearnFrame } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
@@ -166,19 +165,7 @@ export function CertificatePage({ course }: { course: Course }) {
           <Link to="/dashboard" className="learn-back"><ArrowLeft aria-hidden="true" /> My learning</Link>
           <Button onClick={() => window.print()}><Printer aria-hidden="true" /> Print or save as PDF</Button>
         </div>
-        <article className="certificate" aria-label={`Certificate for ${course.title}`}>
-          <img src={neuraLogo} alt="NEURA" />
-          <p className="certificate__kicker">Certificate of completion</p>
-          <p className="certificate__line">This certifies that</p>
-          <h1>{learner?.name ?? "Learner"}</h1>
-          <p className="certificate__line">has completed every lesson and passed the final project of</p>
-          <h2>{course.title}</h2>
-          <p className="certificate__project">Final project: {course.capstone.title}</p>
-          <dl>
-            <div><dt>Date issued</dt><dd>{format(new Date(certificate.issued_at), "d MMMM yyyy")}</dd></div>
-            <div><dt>Certificate ID</dt><dd>{certificate.id.slice(0, 8).toUpperCase()}</dd></div>
-          </dl>
-        </article>
+        <OwnedCertificate course={course} name={learner?.name ?? "Learner"} certificate={certificate} />
       </div>
     </LearnFrame>
   );

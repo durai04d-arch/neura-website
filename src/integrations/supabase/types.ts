@@ -27,6 +27,36 @@ export type Database = {
         }
         Relationships: []
       }
+      certificate_shares: {
+        Row: {
+          certificate_id: string
+          course_id: string
+          issued_at: string
+          learner_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_id: string
+          course_id: string
+          issued_at: string
+          learner_name: string
+        }
+        Update: {
+          certificate_id?: string
+          course_id?: string
+          issued_at?: string
+          learner_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificate_shares_certificate_id_fkey"
+            columns: ["certificate_id"]
+            isOneToOne: true
+            referencedRelation: "certificates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       certificates: {
         Row: {
           course_id: string
@@ -89,6 +119,42 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "course_enrollments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_activity: {
+        Row: {
+          id: string
+          kind: string
+          occurred_at: string
+          subject: string
+          user_id: string
+          xp: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          kind: string
+          occurred_at?: string
+          subject: string
+          user_id: string
+          xp?: number
+        }
+        Update: {
+          id?: string
+          kind?: string
+          occurred_at?: string
+          subject?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_activity_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -239,6 +305,21 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      record_learning_action: { Args: { p_kind: string }; Returns: undefined }
+      record_quiz_result: {
+        Args: {
+          p_course_id: string
+          p_lesson: number
+          p_passed: boolean
+          p_total: number
+          p_user_id: string
+        }
+        Returns: undefined
+      }
+      set_certificate_sharing: {
+        Args: { p_certificate_id: string; p_enabled: boolean }
         Returns: boolean
       }
     }

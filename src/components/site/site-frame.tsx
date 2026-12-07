@@ -152,7 +152,7 @@ export function SiteFooter() {
   );
 }
 
-function SiteFrame({ children }: { children: React.ReactNode }) {
+export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="site-shell">
       <SiteHeader />

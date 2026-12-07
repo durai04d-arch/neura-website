@@ -3,7 +3,24 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getCourse } from "@/lib/courses";
-import { completedLessonCount, isCapstonePassed, isCapstoneUnlocked } from "@/lib/courses/progress";
+import { completedLessonCount, isCapstonePassed, isCapstoneUnlocked, isQuizPassed } from "@/lib/courses/progress";
+
+/** Validate answers against course content before recording the attempt and progress atomically. */
+export const submitLessonQuiz = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ courseId: z.string().max(80), lesson: z.number().int().min(1), answers: z.array(z.number().int().min(0)).max(30) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || admin) throw new Error("Student access required.");
+    const course = getCourse(data.courseId);
+    const lesson = course?.lessons[data.lesson - 1];
+    if (!course || !lesson || data.answers.length !== lesson.quiz.length) throw new Error("Please answer every quiz question.");
+    const passed = isQuizPassed(lesson, data.answers);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.rpc("record_quiz_result", { p_user_id: context.userId, p_course_id: course.id, p_lesson: data.lesson, p_total: course.lessons.length, p_passed: passed });
+    if (error) throw new Error("We couldn't save your quiz attempt. Please try again.");
+    return { passed };
+  });
 
 const messageInput = z.object({
   courseId: z.string().max(80),

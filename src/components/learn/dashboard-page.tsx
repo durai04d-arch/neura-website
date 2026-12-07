@@ -3,6 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { CourseCard } from "@/components/learn/course-pages";
+import { AchievementPanel } from "@/components/learn/achievement-panel";
 import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
 import { Button } from "@/components/ui/button";
 import { courses, getCourse, getCourseImage } from "@/lib/courses";
@@ -52,6 +53,8 @@ export function DashboardPage() {
           <div><dt>Certificates</dt><dd>{certificates.length}</dd></div>
         </dl>
       </section>
+
+      <AchievementPanel completedLessons={mine.reduce((sum, { enrollment, course }) => sum + completedLessonCount(enrollment, course.lessons.length), 0)} certificates={certificates.length} />
 
       {mine.length > 0 && (
         <section className="learn-section">

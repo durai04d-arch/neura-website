@@ -1,4 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { learningActivityQueryOptions, recordLearningAction } from "@/lib/achievements.functions";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -32,6 +34,8 @@ function readStored(key: string): ChatMessage[] {
  * browser only (per learner and per `scope`); the reply is streamed from the server.
  */
 export function AiChat({ scope, request, title, intro, suggestions, autoFocus = false }: { scope: string; request: ChatRequest; title: string; intro: string; suggestions: readonly string[]; autoFocus?: boolean }) {
+  const record = useServerFn(recordLearningAction);
+  const queryClient = useQueryClient();
   const { data: learner } = useQuery(sessionQueryOptions);
   const storageKey = learner ? `neura-chat:${learner.id}:${scope}` : null;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -60,6 +64,7 @@ export function AiChat({ scope, request, title, intro, suggestions, autoFocus = 
   async function send(raw: string) {
     const text = raw.trim().slice(0, 4000);
     if (!text || status !== "ready") return;
+    void record({ data: "tutor" }).then(() => queryClient.invalidateQueries({ queryKey: learningActivityQueryOptions.queryKey })).catch(() => toast.error("Your question can continue, but the achievement couldn't be saved."));
     const history: ChatMessage[] = [...messages, { id: crypto.randomUUID(), role: "user", text }];
     setMessages(history);
     setStatus("submitted");

@@ -1,5 +1,8 @@
 # NEURA LMS roadmap
 
+- [ ] Phase 1: opt-in public certificate verification, QR codes, LinkedIn credentials and print/PDF export.
+- [ ] Phase 2: persistent learner streaks, XP, four achievement badges and monthly activity calendar; verify with a learner.
+
 - [x] Add modern card spotlights, tactile hover motion, cover light sweeps and accent shimmers across four designs, with touch and reduced-motion safeguards.
 
 - [x] Lock the invited admin role against in-app changes and keep admin accounts out of student enrollment, lessons, grades, discussions, projects and certificates.

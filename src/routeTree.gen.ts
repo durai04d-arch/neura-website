@@ -28,6 +28,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
+import { Route as VerifyCertificateIdRouteImport } from './routes/verify.$certificateId'
 import { Route as AuthenticatedStudentDashboardRouteImport } from './routes/_authenticated/_student/dashboard'
 import { Route as AuthenticatedStudentGradesRouteImport } from './routes/_authenticated/_student/grades'
 import { Route as AuthenticatedStudentHelpRouteImport } from './routes/_authenticated/_student/help'
@@ -132,6 +133,11 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
   path: '/courses/$courseId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyCertificateIdRoute = VerifyCertificateIdRouteImport.update({
+  id: '/verify/$certificateId',
+  path: '/verify/$certificateId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedStudentDashboardRoute =
   AuthenticatedStudentDashboardRouteImport.update({
     id: '/dashboard',
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/verify/$certificateId': typeof VerifyCertificateIdRoute
   '/courses/': typeof CoursesIndexRoute
   '/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/grades': typeof AuthenticatedStudentGradesRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/solutions': typeof SolutionsRoute
   '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/verify/$certificateId': typeof VerifyCertificateIdRoute
   '/courses': typeof CoursesIndexRoute
   '/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/grades': typeof AuthenticatedStudentGradesRoute
@@ -261,6 +269,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/api/chat': typeof ApiChatRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
+  '/verify/$certificateId': typeof VerifyCertificateIdRoute
   '/courses/': typeof CoursesIndexRoute
   '/_authenticated/_student/dashboard': typeof AuthenticatedStudentDashboardRoute
   '/_authenticated/_student/grades': typeof AuthenticatedStudentGradesRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/api/chat'
     | '/courses/$courseId'
+    | '/verify/$certificateId'
     | '/courses/'
     | '/dashboard'
     | '/grades'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/solutions'
     | '/api/chat'
     | '/courses/$courseId'
+    | '/verify/$certificateId'
     | '/courses'
     | '/dashboard'
     | '/grades'
@@ -348,6 +359,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/api/chat'
     | '/courses/$courseId'
+    | '/verify/$certificateId'
     | '/courses/'
     | '/_authenticated/_student/dashboard'
     | '/_authenticated/_student/grades'
@@ -377,6 +389,7 @@ export interface RootRouteChildren {
   SolutionsRoute: typeof SolutionsRoute
   ApiChatRoute: typeof ApiChatRoute
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
+  VerifyCertificateIdRoute: typeof VerifyCertificateIdRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
@@ -513,6 +526,13 @@ declare module '@tanstack/react-router' {
       path: '/courses/$courseId'
       fullPath: '/courses/$courseId'
       preLoaderRoute: typeof CoursesCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/$certificateId': {
+      id: '/verify/$certificateId'
+      path: '/verify/$certificateId'
+      fullPath: '/verify/$certificateId'
+      preLoaderRoute: typeof VerifyCertificateIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/_student/dashboard': {
@@ -656,6 +676,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsRoute: SolutionsRoute,
   ApiChatRoute: ApiChatRoute,
   CoursesCourseIdRoute: CoursesCourseIdRoute,
+  VerifyCertificateIdRoute: VerifyCertificateIdRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }
 export const routeTree = rootRouteImport

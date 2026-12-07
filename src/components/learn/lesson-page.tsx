@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Navigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, CheckCircle2, Lock, PlayCircle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -9,8 +10,10 @@ import { LessonChat } from "@/components/learn/lesson-chat";
 import { LessonLab } from "@/components/learn/lesson-lab";
 import { Button } from "@/components/ui/button";
 import type { Course, Lesson } from "@/lib/courses";
-import { completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
-import { enrollmentsQueryOptions, saveProgress } from "@/lib/learner";
+import { completedLessonCount, isLessonUnlocked, isQuizPassed } from "@/lib/courses/progress";
+import { enrollmentsQueryOptions } from "@/lib/learner";
+import { submitLessonQuiz } from "@/lib/portal.functions";
+import { learningActivityQueryOptions } from "@/lib/achievements.functions";
 
 export function LessonPage({ course, lessonNumber }: { course: Course; lessonNumber: number }) {
   const queryClient = useQueryClient();
@@ -19,13 +22,13 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
   const total = course.lessons.length;
   const completed = completedLessonCount(enrollment, total);
   const lesson = course.lessons[lessonNumber - 1];
+  const submitQuiz = useServerFn(submitLessonQuiz);
 
   const complete = useMutation({
-    mutationFn: async () => {
-      if (!enrollment) return;
-      await saveProgress(enrollment.id, progressAfterLesson(lessonNumber, total, enrollment));
+    mutationFn: (answers: number[]) => submitQuiz({ data: { courseId: course.id, lesson: lessonNumber, answers } }),
+    onSuccess: async () => {
+      await Promise.all([queryClient.invalidateQueries({ queryKey: enrollmentsQueryOptions.queryKey }), queryClient.invalidateQueries({ queryKey: learningActivityQueryOptions.queryKey })]);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: enrollmentsQueryOptions.queryKey }),
     onError: (error) => toast.error(error.message),
   });
 
@@ -67,7 +70,7 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
               lesson={lesson}
               done={done}
               saving={complete.isPending}
-              onPass={() => complete.mutate()}
+              onCheck={async (answers) => (await complete.mutateAsync(answers)).passed}
               next={
                 lessonNumber < total ? (
                   <Button asChild>
@@ -119,15 +122,19 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
   );
 }
 
-function LessonQuiz({ lesson, done, saving, onPass, next }: { lesson: Lesson; done: boolean; saving: boolean; onPass: () => void; next: React.ReactNode }) {
+function LessonQuiz({ lesson, done, saving, onCheck, next }: { lesson: Lesson; done: boolean; saving: boolean; onCheck: (answers: number[]) => Promise<boolean>; next: React.ReactNode }) {
   const [answers, setAnswers] = useState<(number | undefined)[]>([]);
   const [checked, setChecked] = useState(false);
   const allAnswered = lesson.quiz.every((_, index) => answers[index] !== undefined);
   const passed = checked && isQuizPassed(lesson, answers);
 
-  function check() {
-    setChecked(true);
-    if (isQuizPassed(lesson, answers) && !done) onPass();
+  async function check() {
+    try {
+      await onCheck(lesson.quiz.map((_, index) => answers[index] ?? -1));
+      setChecked(true);
+    } catch {
+      setChecked(false);
+    }
   }
 
   return (
@@ -144,6 +151,7 @@ function LessonQuiz({ lesson, done, saving, onPass, next }: { lesson: Lesson; do
                 <input
                   type="radio"
                   name={`question-${index}`}
+                  disabled={saving}
                   checked={answers[index] === optionIndex}
                   onChange={() => {
                     setChecked(false);

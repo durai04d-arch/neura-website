@@ -1,5 +1,9 @@
 import { Play, RotateCcw, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { learningActivityQueryOptions, recordLearningAction } from "@/lib/achievements.functions";
 
 import { Button } from "@/components/ui/button";
 import type { CodeLanguage } from "@/lib/courses";
@@ -45,6 +49,8 @@ const makeWorker = (source: string) => new Worker(URL.createObjectURL(new Blob([
  * worker (Python, JavaScript) or a sandboxed frame (HTML), never on the server.
  */
 export function CodeWorkbench({ language, code, onChange, onReset, onOutput, livePreview = false }: { language: CodeLanguage; code: string; onChange: (code: string) => void; onReset?: () => void; onOutput?: (lines: string[], hasError: boolean) => void; livePreview?: boolean }) {
+  const record = useServerFn(recordLearningAction);
+  const queryClient = useQueryClient();
   const [lines, setLines] = useState<Line[]>([]);
   const [running, setRunning] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
@@ -59,6 +65,7 @@ export function CodeWorkbench({ language, code, onChange, onReset, onOutput, liv
   }, [code, language, livePreview]);
 
   function run() {
+    void record({ data: "lab" }).then(() => queryClient.invalidateQueries({ queryKey: learningActivityQueryOptions.queryKey })).catch(() => toast.error("Your code can run, but the achievement couldn't be saved."));
     stopRef.current?.();
     if (language === "html") {
       setPreview(code);

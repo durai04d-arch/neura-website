@@ -54,3 +54,5 @@ use the editor.
 - Vercel builds use vercel.json with NITRO_PRESET=vercel; Lovable hosting ignores it, so both targets work from one config.
 - Flavor-specific layouts live in src/components/site/flavor-homes.tsx and are chosen by useFlavor() in the route; the NEURA flavor keeps the original components so each design stays independent.
 - Mount decorative pointer motion once through MotionEffects in the root; delegated, frame-throttled events cover changing designs without changing course logic or adding dependencies.
+- Store opt-in certificate snapshots separately from private certificates; public verification uses a publishable client and never exposes learner emails or user IDs.
+- Persist achievement events with unique reward keys; server-validated quizzes record first attempts and progress atomically, while lab/tutor participation never unlocks course progress or certificates.
