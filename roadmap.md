@@ -1,5 +1,7 @@
 # NEURA LMS roadmap
 
+- [ ] Assign only topic-matched labs to all 42 lessons and verify student use.
+
 - [ ] Phase 1: opt-in public certificate verification, QR codes, LinkedIn credentials and print/PDF export.
 - [ ] Phase 2: persistent learner streaks, XP, four achievement badges and monthly activity calendar; verify with a learner.
 

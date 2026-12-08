@@ -1,4 +1,5 @@
 import type { Course, Lesson } from "./types";
+import { getLessonLab } from "./lesson-labs";
 
 export type CircuitMode = "series" | "parallel";
 export function circuitReading(voltage: number, r1: number, r2: number, mode: CircuitMode, closed: boolean) {
@@ -14,33 +15,9 @@ export function checkPracticeOutput(lines: readonly string[], expected: string) 
 }
 
 export function lessonPractice(course: Course, lessonNumber: number) {
-  const example = lessonNumber * 2;
-  if (course.id === "iot-essentials") return {
-    task: `Set the alert threshold so a sensor reading of ${example + 25} triggers the actuator.`,
-    starter: `const temperature = ${example + 25};\nconst threshold = 50;\nconsole.log(temperature > threshold ? "ACTUATOR ON" : "ACTUATOR OFF");`,
-    expected: "ACTUATOR ON",
-    hint: `Choose a threshold below ${example + 25}. A sensor measures; an actuator responds.`,
-  };
-  if (course.id === "ai-fundamentals") return {
-    task: "Classify the sample by matching its words against the labelled training examples.",
-    starter: `const training = [{word: "offer", label: "spam"}, {word: "meeting", label: "normal"}];\nconst sample = "special offer today";\n// Replace false with a word-matching condition.\nconst match = training.find(example => false);\nconsole.log(match?.label ?? "unknown");`,
-    expected: "spam", hint: "Try sample.includes(example.word) as the matching condition. This is a small rule-based classifier, not a trained language model.",
-  };
-  if (course.id === "python-data-science") return {
-    task: "Calculate the mean of all readings, rather than taking only the first value.",
-    starter: `const readings = [${example}, ${example + 2}, ${example + 4}];\nconst mean = readings[0];\nconsole.log(mean);`, expected: String(example + 2),
-    hint: "Sum every reading with reduce, then divide by readings.length. The same calculation works in Python with sum(values) / len(values).",
-  };
-  if (course.id === "cloud-aws") return {
-    task: "Calculate the total compute cost for three instances over 10 hours at 0.2 per instance-hour.",
-    starter: "const instances = 3;\nconst hours = 10;\nconst hourlyRate = 0.2;\nconst total = hourlyRate;\nconsole.log(total.toFixed(2));",
-    expected: "6.00", hint: "Multiply instances × hours × hourlyRate. The result is a practice estimate, not a live provider price.",
-  };
-  return {
-    task: "Filter the completed tasks and print how many remain to do.",
-    starter: 'const tasks = [{done: true}, {done: false}, {done: false}];\nconst remaining = tasks.length;\nconsole.log(remaining);',
-    expected: "2", hint: "Use tasks.filter(task => !task.done).length to count unfinished tasks.",
-  };
+  const lab = getLessonLab(course, lessonNumber);
+  if (!lab) throw new Error("No dedicated lab for this lesson.");
+  return lab;
 }
 
 const words = (text: string) => text.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length > 3) ?? [];

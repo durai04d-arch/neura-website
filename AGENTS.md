@@ -56,3 +56,5 @@ use the editor.
 - Mount decorative pointer motion once through MotionEffects in the root; delegated, frame-throttled events cover changing designs without changing course logic or adding dependencies.
 - Store opt-in certificate snapshots separately from private certificates; public verification uses a publishable client and never exposes learner emails or user IDs.
 - Persist achievement events with unique reward keys; server-validated quizzes record first attempts and progress atomically, while lab/tutor participation never unlocks course progress or certificates.
+
+- Resolve dedicated labs by course ID and exact lesson title in `src/lib/courses/lesson-labs.ts`; render only that definition so reordered lessons cannot inherit unrelated experiments.
