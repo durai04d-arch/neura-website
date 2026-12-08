@@ -30,7 +30,8 @@ export const getSharedCertificate = createServerFn({ method: "GET" })
         return fetch(input, { ...init, headers });
       } },
     });
-    const { data: certificate, error } = await client.from("certificate_shares").select("certificate_id,learner_name,course_id,issued_at").eq("certificate_id", data).maybeSingle();
+    const { data: rows, error } = await client.rpc("get_shared_certificate", { p_certificate_id: data });
+    const certificate = rows?.[0];
     if (error) throw new Error("Certificate verification is temporarily unavailable.");
     if (!certificate) return null;
     const course = getCourse(certificate.course_id);

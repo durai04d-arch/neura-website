@@ -300,6 +300,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_shared_certificate: {
+        Args: { p_certificate_id: string }
+        Returns: {
+          certificate_id: string
+          course_id: string
+          issued_at: string
+          learner_name: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
