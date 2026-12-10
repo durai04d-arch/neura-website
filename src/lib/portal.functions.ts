@@ -3,7 +3,70 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getCourse } from "@/lib/courses";
-import { completedLessonCount, isCapstonePassed, isCapstoneUnlocked, isQuizPassed } from "@/lib/courses/progress";
+import { completedLessonCount, isCapstonePassed, isCapstoneUnlocked, isLessonUnlocked, isQuizPassed } from "@/lib/courses/progress";
+
+const dynamicQuizCourseId = "ai-fundamentals";
+const dynamicQuizLesson = 1;
+
+export const issueLessonQuizAttempt = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    courseId: z.literal(dynamicQuizCourseId),
+    lesson: z.literal(dynamicQuizLesson),
+    previousQuestionIds: z.array(z.string().max(80)).max(5).optional(),
+  }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || admin) throw new Error("Student access required.");
+    const course = getCourse(data.courseId);
+    if (!course) throw new Error("That course couldn't be found.");
+    const { data: enrollment, error: enrollmentError } = await context.supabase
+      .from("course_enrollments")
+      .select("current_lesson, progress_percent")
+      .eq("user_id", context.userId)
+      .eq("course_id", course.id)
+      .maybeSingle();
+    if (enrollmentError || !enrollment) throw new Error("Enrol in this course before starting its quiz.");
+    if (!isLessonUnlocked(data.lesson, completedLessonCount(enrollment, course.lessons.length))) throw new Error("That lesson is locked.");
+
+    const { issueLessonOneAttempt } = await import("@/lib/courses/ai-fundamentals-lesson-one-quiz.server");
+    const secret = process.env["QUIZ_ATTEMPT_SECRET"] ?? "";
+    return issueLessonOneAttempt(secret, context.userId, data.previousQuestionIds ?? []);
+  });
+
+export const submitDynamicLessonQuiz = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({
+    courseId: z.literal(dynamicQuizCourseId),
+    lesson: z.literal(dynamicQuizLesson),
+    token: z.string().min(1).max(24_000),
+    answers: z.array(z.object({
+      questionId: z.string().min(1).max(80),
+      selectedOptionId: z.string().min(1).max(80),
+    }).strict()).length(5),
+  }).strict().parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || admin) throw new Error("Student access required.");
+
+    const { gradeLessonOneAttempt, verifyLessonOneAttempt } = await import("@/lib/courses/ai-fundamentals-lesson-one-quiz.server");
+    const secret = process.env["QUIZ_ATTEMPT_SECRET"] ?? "";
+    const attempt = await verifyLessonOneAttempt(secret, data.token, context.userId);
+    const assessment = gradeLessonOneAttempt(attempt, data.answers);
+    const course = getCourse(data.courseId);
+    if (!course) throw new Error("That course couldn't be found.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.rpc("record_quiz_result", {
+      p_user_id: context.userId,
+      p_course_id: course.id,
+      p_lesson: data.lesson,
+      p_total: course.lessons.length,
+      p_passed: assessment.passed,
+    });
+    if (error) throw new Error("We couldn't save your quiz result. You can submit this attempt again.");
+    return assessment;
+  });
 
 /** Validate answers against course content before recording the attempt and progress atomically. */
 export const submitLessonQuiz = createServerFn({ method: "POST" })
@@ -14,7 +77,8 @@ export const submitLessonQuiz = createServerFn({ method: "POST" })
     if (roleError || admin) throw new Error("Student access required.");
     const course = getCourse(data.courseId);
     const lesson = course?.lessons[data.lesson - 1];
-    if (!course || !lesson || data.answers.length !== lesson.quiz.length) throw new Error("Please answer every quiz question.");
+    if (data.courseId === dynamicQuizCourseId && data.lesson === dynamicQuizLesson) throw new Error("Use the issued Lesson 1 quiz attempt.");
+    if (!course || !lesson || lesson.quiz.length === 0 || data.answers.length !== lesson.quiz.length) throw new Error("Please answer every quiz question.");
     const passed = isQuizPassed(lesson, data.answers);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("record_quiz_result", { p_user_id: context.userId, p_course_id: course.id, p_lesson: data.lesson, p_total: course.lessons.length, p_passed: passed });

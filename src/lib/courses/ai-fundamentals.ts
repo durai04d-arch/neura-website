@@ -12,10 +12,7 @@ export const aiFundamentals: Course = {
       title: "What is artificial intelligence?", videoId: "m8o2GrbR3d8", minutes: 26,
       summary: "A plain-language look at what AI is and how it produces useful results from data.",
       points: ["AI is software that performs tasks that normally need human intelligence.", "Modern AI learns patterns from examples instead of following only hand-written rules.", "Data, a model and training are the three ingredients of most AI systems."],
-      quiz: [
-        q("Which statement best describes artificial intelligence?", ["Hardware that runs faster than a normal computer", "Software that performs tasks that usually need human intelligence", "A database of facts", "A programming language"], 1),
-        q("How do most modern AI systems gain their abilities?", ["By learning patterns from data", "By being rewritten by hand for each task", "By copying answers from the internet at run time", "By using larger screens"], 0),
-      ],
+      quiz: [],
     },
     {
       title: "Types of AI: narrow, general and super", videoId: "yms-4w_1I7Q", minutes: 5,

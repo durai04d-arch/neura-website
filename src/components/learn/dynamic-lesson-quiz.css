@@ -1,0 +1,47 @@
+.dynamic-lesson-quiz__count {
+  margin-top: 0.75rem;
+  color: var(--site-muted);
+  font-size: 0.85rem;
+}
+.dynamic-lesson-quiz__error {
+  margin-block: 0.75rem;
+  color: var(--destructive);
+}
+.dynamic-lesson-quiz__score {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--site-cyan);
+  background: color-mix(in oklch, var(--site-cyan) 8%, var(--site-panel));
+}
+.dynamic-lesson-quiz__score span,
+.dynamic-lesson-quiz__areas {
+  color: var(--site-muted);
+}
+.dynamic-lesson-quiz__areas {
+  margin-top: 0.8rem;
+}
+.dynamic-lesson-quiz__review {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.dynamic-lesson-quiz__review li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0 0.8rem 0.9rem;
+  border-left: 3px solid var(--site-cyan);
+}
+.dynamic-lesson-quiz__review li.is-incorrect {
+  border-left-color: var(--site-orange);
+}
+.dynamic-lesson-quiz__review p {
+  color: var(--site-muted);
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .dynamic-lesson-quiz .learn-quiz__actions {
+    align-items: stretch;
+  }
+}

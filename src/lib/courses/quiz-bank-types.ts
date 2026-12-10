@@ -1,5 +1,5 @@
 export type QuestionDifficulty = "easy" | "medium" | "challenging";
-export type QuestionType = "definition" | "true_false" | "scenario" | "output_prediction";
+export type QuestionType = "definition" | "true_false" | "scenario" | "output_prediction" | "concept_identification";
 
 export type QuestionOption = {
   id: string;
@@ -26,10 +26,13 @@ export type ClientQuestion = {
 };
 
 export type QuizAttemptIssue = {
+  token: string;
   attemptId: string;
   courseId: string;
   lesson: number;
   issuedAt: number;
+  expiresAt: number;
+  bankVersion: string;
   questions: readonly ClientQuestion[];
 };
 

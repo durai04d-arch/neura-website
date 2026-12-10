@@ -1,17 +1,24 @@
 import { describe, expect, it } from "vitest";
 
 import { courses } from "@/lib/courses";
+import { lessonOneQuestionBank } from "@/lib/courses/ai-fundamentals-lesson-one-quiz.server";
 import { canEarnCertificate, isCapstonePassed, isCapstoneUnlocked, completedLessonCount, isLessonUnlocked, isQuizPassed, progressAfterLesson } from "@/lib/courses/progress";
 
 describe("course content", () => {
   it("has 5 courses with 42 lessons, each with a video and a valid quiz", () => {
     expect(courses).toHaveLength(5);
-    const lessons = courses.flatMap((course) => course.lessons);
-    expect(lessons).toHaveLength(42);
-    for (const lesson of lessons) {
-      expect(lesson.videoId).toMatch(/^[\w-]{11}$/);
-      expect(lesson.quiz.length).toBeGreaterThan(0);
-      for (const question of lesson.quiz) expect(question.options[question.answer]).toBeDefined();
+    expect(courses.flatMap((course) => course.lessons)).toHaveLength(42);
+    expect(lessonOneQuestionBank).toHaveLength(15);
+    for (const course of courses) {
+      for (const [index, lesson] of course.lessons.entries()) {
+        expect(lesson.videoId).toMatch(/^[\w-]{11}$/);
+        if (course.id === "ai-fundamentals" && index === 0) {
+          expect(lesson.quiz).toHaveLength(0);
+          continue;
+        }
+        expect(lesson.quiz.length).toBeGreaterThan(0);
+        for (const question of lesson.quiz) expect(question.options[question.answer]).toBeDefined();
+      }
     }
   });
 });
@@ -25,11 +32,15 @@ describe("course progress", () => {
   });
 
   it("passes a quiz only when every answer is correct", () => {
-    const lesson = courses[0]!.lessons[0]!;
+    const lesson = courses[0]!.lessons[1]!;
     const right = lesson.quiz.map((question) => question.answer);
     expect(isQuizPassed(lesson, right)).toBe(true);
     expect(isQuizPassed(lesson, [right[0], (right[1]! + 1) % 4])).toBe(false);
     expect(isQuizPassed(lesson, [right[0]])).toBe(false);
+  });
+
+  it("does not pass an empty client quiz", () => {
+    expect(isQuizPassed(courses[0]!.lessons[0]!, [])).toBe(false);
   });
 
   it("moves to the next lesson and saves the percentage", () => {
