@@ -58,3 +58,4 @@ use the editor.
 - Persist achievement events with unique reward keys; server-validated quizzes record first attempts and progress atomically, while lab/tutor participation never unlocks course progress or certificates.
 
 - Resolve dedicated labs by course ID and exact lesson title in `src/lib/courses/lesson-labs.ts`; render only that definition so reordered lessons cannot inherit unrelated experiments.
+- Keep student course progression immutable to authenticated clients: revoke direct UPDATE on `course_enrollments` and allow progression writes only through the server-authenticated `record_quiz_result` path executed by `service_role`; restrict self-enrollment inserts to the baseline `current_lesson = 1` and `progress_percent = 0`.
