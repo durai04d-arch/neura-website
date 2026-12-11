@@ -29,6 +29,13 @@
       "when": 1796690502701,
       "tag": "0003_lock_certificate_shares",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796980486000,
+      "tag": "0004_lock_course_enrollment_progression",
+      "breakpoints": true
     }
   ]
 }
