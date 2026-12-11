@@ -33,6 +33,12 @@ npm run dev
 2. Add environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, plus `SUPABASE_SERVICE_ROLE_KEY` for privileged writes and `GEMINI_API_KEY` for AI chat, moderation and project review. Keep private keys server-side.
 3. Add the Vercel domain to the auth redirect URLs.
 
+### Lesson quiz signing secret
+
+The AI Fundamentals Lesson 1 quiz requires a separate high-entropy `QUIZ_ATTEMPT_SECRET`. Generate a value in a trusted local shell with `openssl rand -base64 32`, then add it to the hosting platform's server-side secret settings. Never commit the generated value, put it in a `VITE_` variable, or include it in logs. For a Cloudflare Workers deployment, use a Worker secret (for example, `wrangler secret put QUIZ_ATTEMPT_SECRET`) rather than a plain-text variable. The server fails closed if the secret is missing or too short.
+
+Rotating this secret invalidates outstanding quiz attempts; learners must start a new attempt. Signed attempts expire after 15 minutes. Until persistent attempt consumption is added through an approved database change, a signed attempt can be replayed before expiry. Quiz progress and XP writes remain idempotent through the existing RPC; this is not strict one-time replay prevention.
+
 ## AI on Vercel
 
 Add `GEMINI_API_KEY` (from aistudio.google.com) in Vercel → Settings → Environment Variables, then redeploy. When set, the tutor, help bot, moderation and project review discover text models available to the key and prefer Gemini 3.5 Flash when advertised. If unavailable, another advertised model is used. Without the key, they use the Lovable AI gateway on Lovable hosting.

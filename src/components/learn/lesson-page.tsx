@@ -6,13 +6,15 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { LearnFrame, ProgressBar } from "@/components/learn/learn-frame";
+import { AiFundamentalsLessonOne } from "@/components/learn/ai-fundamentals-lesson-one";
+import { DynamicLessonQuiz } from "@/components/learn/dynamic-lesson-quiz";
 import { LessonChat } from "@/components/learn/lesson-chat";
 import { LessonLab } from "@/components/learn/lesson-lab";
 import { Button } from "@/components/ui/button";
 import type { Course, Lesson } from "@/lib/courses";
 import { completedLessonCount, isLessonUnlocked, isQuizPassed } from "@/lib/courses/progress";
 import { enrollmentsQueryOptions } from "@/lib/learner";
-import { submitLessonQuiz } from "@/lib/portal.functions";
+import { issueLessonQuizAttempt, submitDynamicLessonQuiz, submitLessonQuiz } from "@/lib/portal.functions";
 import { learningActivityQueryOptions } from "@/lib/achievements.functions";
 
 export function LessonPage({ course, lessonNumber }: { course: Course; lessonNumber: number }) {
@@ -23,6 +25,8 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
   const completed = completedLessonCount(enrollment, total);
   const lesson = course.lessons[lessonNumber - 1];
   const submitQuiz = useServerFn(submitLessonQuiz);
+  const issueDynamicQuiz = useServerFn(issueLessonQuizAttempt);
+  const submitDynamicQuiz = useServerFn(submitDynamicLessonQuiz);
 
   const complete = useMutation({
     mutationFn: (answers: number[]) => submitQuiz({ data: { courseId: course.id, lesson: lessonNumber, answers } }),
@@ -63,24 +67,50 @@ export function LessonPage({ course, lessonNumber }: { course: Course; lessonNum
               <ul>{lesson.points.map((point) => <li key={point}>{point}</li>)}</ul>
             </section>
 
+            {course.id === "ai-fundamentals" && lessonNumber === 1 && <AiFundamentalsLessonOne />}
+
             <LessonLab key={`lab-${course.id}-${lessonNumber}`} course={course} lessonNumber={lessonNumber} />
 
-            <LessonQuiz
-              key={`${course.id}-${lessonNumber}`}
-              lesson={lesson}
-              done={done}
-              saving={complete.isPending}
-              onCheck={async (answers) => (await complete.mutateAsync(answers)).passed}
-              next={
-                lessonNumber < total ? (
-                  <Button asChild>
-                    <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(lessonNumber + 1) }}>Next lesson <ArrowRight aria-hidden="true" /></Link>
-                  </Button>
-                ) : (
-                  <Button asChild><Link to="/learn/$courseId/project" params={{ courseId: course.id }}>All lessons done — start the final project <ArrowRight aria-hidden="true" /></Link></Button>
-                )
-              }
-            />
+            {course.id === "ai-fundamentals" && lessonNumber === 1 ? (
+              <DynamicLessonQuiz
+                key={`${course.id}-${lessonNumber}`}
+                done={done}
+                onIssue={(previousQuestionIds) => issueDynamicQuiz({ data: { courseId: "ai-fundamentals", lesson: 1, previousQuestionIds } })}
+                onSubmit={(token, answers) => submitDynamicQuiz({ data: { courseId: "ai-fundamentals", lesson: 1, token, answers } })}
+                onSaved={async () => {
+                  await Promise.all([
+                    queryClient.invalidateQueries({ queryKey: enrollmentsQueryOptions.queryKey }),
+                    queryClient.invalidateQueries({ queryKey: learningActivityQueryOptions.queryKey }),
+                  ]);
+                }}
+                next={
+                  lessonNumber < total ? (
+                    <Button asChild>
+                      <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(lessonNumber + 1) }}>Next lesson <ArrowRight aria-hidden="true" /></Link>
+                    </Button>
+                  ) : (
+                    <Button asChild><Link to="/learn/$courseId/project" params={{ courseId: course.id }}>All lessons done — start the final project <ArrowRight aria-hidden="true" /></Link></Button>
+                  )
+                }
+              />
+            ) : (
+              <LessonQuiz
+                key={`${course.id}-${lessonNumber}`}
+                lesson={lesson}
+                done={done}
+                saving={complete.isPending}
+                onCheck={async (answers) => (await complete.mutateAsync(answers)).passed}
+                next={
+                  lessonNumber < total ? (
+                    <Button asChild>
+                      <Link to="/learn/$courseId/$lesson" params={{ courseId: course.id, lesson: String(lessonNumber + 1) }}>Next lesson <ArrowRight aria-hidden="true" /></Link>
+                    </Button>
+                  ) : (
+                    <Button asChild><Link to="/learn/$courseId/project" params={{ courseId: course.id }}>All lessons done — start the final project <ArrowRight aria-hidden="true" /></Link></Button>
+                  )
+                }
+              />
+            )}
 
             <LessonChat key={`chat-${course.id}-${lessonNumber}`} course={course} lessonNumber={lessonNumber} />
           </div>

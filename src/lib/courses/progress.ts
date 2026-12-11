@@ -17,7 +17,7 @@ export function isLessonUnlocked(lessonNumber: number, completed: number): boole
 
 /** A lesson is passed only when every quiz question is answered correctly. */
 export function isQuizPassed(lesson: Lesson, answers: readonly (number | undefined)[]): boolean {
-  return lesson.quiz.every((question, index) => answers[index] === question.answer);
+  return lesson.quiz.length > 0 && lesson.quiz.every((question, index) => answers[index] === question.answer);
 }
 
 /** Progress to store after passing `lessonNumber`; never moves a learner backwards. */

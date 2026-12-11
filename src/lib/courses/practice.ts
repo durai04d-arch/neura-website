@@ -9,6 +9,12 @@ export function circuitReading(voltage: number, r1: number, r2: number, mode: Ci
   return { resistance, current, power: voltage * current };
 }
 
+export function classifySpamByKeyword(message: string, keyword: string) {
+  const normalizedKeyword = keyword.trim();
+  const isSpam = normalizedKeyword.length > 0 && message.toLowerCase().includes(normalizedKeyword.toLowerCase());
+  return { keyword: normalizedKeyword, isSpam, label: isSpam ? "spam" as const : "normal" as const };
+}
+
 /** Practice-only checks never award course progress or certificates. */
 export function checkPracticeOutput(lines: readonly string[], expected: string) {
   return lines.some((line) => line.trim() === expected);
