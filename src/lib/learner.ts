@@ -50,14 +50,6 @@ export async function enrollInCourse(courseId: string): Promise<void> {
   if (error && error.code !== "23505") throw new Error("We couldn't enrol you. Please try again.");
 }
 
-export async function saveProgress(enrollmentId: string, progress: { current_lesson: number; progress_percent: number }): Promise<void> {
-  const { error } = await supabase
-    .from("course_enrollments")
-    .update({ ...progress, updated_at: new Date().toISOString() })
-    .eq("id", enrollmentId);
-  if (error) throw new Error("We couldn't save your progress. Please try again.");
-}
-
 export type LessonMessage = { id: string; user_id: string; author_name: string; body: string; parent_id: string | null; created_at: string };
 
 /** Public discussion for one lesson, plus the ids this learner has already reported. */
